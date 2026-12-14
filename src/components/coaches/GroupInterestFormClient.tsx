@@ -90,9 +90,6 @@ export function GroupInterestFormClient({ labels, programs, locale }: Props) {
         </div>
         <h3>{labels.successTitle}</h3>
         <p>{labels.successBody}</p>
-        <Button href="/coaches" variant="outline-dark" size="sm">
-          {labels.browseCoaches}
-        </Button>
       </div>
     );
   }

@@ -723,7 +723,7 @@
         },
         {
           "label": "1:1 Coaching",
-          "href": "/coaches"
+          "href": "/coaches/group"
         },
         {
           "label": "Group Coaching",
@@ -731,7 +731,7 @@
         },
         {
           "label": "Recorded Courses",
-          "href": "/courses"
+          "href": "/coaches/group"
         },
         {
           "label": "Join Us",
@@ -2558,11 +2558,11 @@
         "body": "SAH Human strengthens self-awareness, leadership readiness, and executive capability—so people can lead themselves, inspire their teams, and deliver lasting impact across organizations.",
         "primaryCta": {
           "label": "Explore 1:1 Coaching",
-          "href": "/coaches"
+          "href": "/coaches/group"
         },
         "secondaryCta": {
           "label": "Browse Courses",
-          "href": "/courses"
+          "href": "/coaches/group"
         },
         "scrollLabel": "Discover",
         "orbitAriaLabel": "SAH Human pathways",
@@ -2605,7 +2605,7 @@
         ],
         "cta": {
           "label": "Find your coaching path",
-          "href": "/coaches"
+          "href": "/coaches/group"
         }
       },
       "offerings": {
@@ -2615,7 +2615,7 @@
         "items": [
           {
             "id": "1on1",
-            "href": "/coaches",
+            "href": "/coaches/group",
             "title": "1:1 Coaching",
             "body": "Browse certified coaches and book a session matched to your goals and context."
           },
@@ -2627,7 +2627,7 @@
           },
           {
             "id": "courses",
-            "href": "/courses",
+            "href": "/coaches/group",
             "title": "Recorded Courses",
             "body": "Self-paced learning built around real leadership scenarios—lifetime access from your dashboard."
           }

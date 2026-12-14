@@ -21,7 +21,7 @@ export type BuildMetadataInput = {
   locale: Locale;
   title: string;
   description: string;
-  /** Locale-agnostic path (`/` or `/coaches`). Becomes the canonical + OG url. */
+  /** Locale-agnostic path (`/` or `/coaches/group`). Becomes the canonical + OG url. */
   path?: string;
   siteName?: string;
   ogTitle?: string;
@@ -39,9 +39,7 @@ export type BuildMetadataInput = {
 export const PUBLIC_SITEMAP_PATHS: readonly string[] = [
   "",
   "/discovery",
-  "/coaches",
   "/coaches/group",
-  "/courses",
   "/community/apply",
   "/privacy-policy",
   "/terms-conditions",
@@ -49,12 +47,6 @@ export const PUBLIC_SITEMAP_PATHS: readonly string[] = [
   "/apply-as-coach",
   ...COMPANY_ROUTES.map((route) => `/${route.slug}`),
 ];
-
-/**
- * @deprecated Prefer `getCoachSlugs()` from `@/content`.
- * Kept empty so older imports do not invent sitemap entries.
- */
-export const SITEMAP_COACH_SLUGS: readonly string[] = [];
 
 export function canonicalUrl(locale: Locale, path = ""): string {
   const localized = localePath(locale, path);
@@ -353,55 +345,6 @@ export function buildFaqJsonLd(items: { question: string; answer: string }[]) {
         text: item.answer,
       },
     })),
-  };
-}
-
-export function buildPersonJsonLd(input: {
-  locale: Locale;
-  name: string;
-  description: string;
-  slug: string;
-  jobTitle?: string;
-  image?: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    name: input.name,
-    description: input.description,
-    jobTitle: input.jobTitle ?? "",
-    url: canonicalUrl(input.locale, `/coaches/${input.slug}`),
-    ...(input.image ? { image: absoluteAsset(input.image) } : {}),
-    worksFor: {
-      "@type": "Organization",
-      name: siteConfig.name,
-      url: canonicalUrl(input.locale),
-    },
-  };
-}
-
-/**
- * Course JSON-LD — wire on `/courses/[slug]` when that route ships.
- * Do not emit ItemList URLs to `/courses/{slug}` until the detail page exists.
- */
-export function buildCourseJsonLd(input: {
-  locale: Locale;
-  name: string;
-  description: string;
-  slug: string;
-  providerName?: string;
-}) {
-  return {
-    "@context": "https://schema.org",
-    "@type": "Course",
-    name: input.name,
-    description: input.description,
-    url: canonicalUrl(input.locale, `/courses/${input.slug}`),
-    provider: {
-      "@type": "Organization",
-      name: input.providerName ?? siteConfig.name,
-      url: canonicalUrl(input.locale),
-    },
   };
 }
 

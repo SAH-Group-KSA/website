@@ -6,8 +6,6 @@ const LISTED_TYPES = new Set([
   "pageSeo",
   "companyPage",
   "program",
-  "coach",
-  "course",
 ]);
 
 /** System types managed by plugins — not for direct desk editing. */
@@ -55,13 +53,6 @@ export const structure: StructureResolver = (S) =>
             .title("Programs")
             .defaultOrdering([{ field: "programId", direction: "asc" }]),
         ),
-      S.divider(),
-      S.listItem()
-        .title("Coaches")
-        .child(S.documentTypeList("coach").title("Coaches")),
-      S.listItem()
-        .title("Courses")
-        .child(S.documentTypeList("course").title("Courses")),
       S.divider(),
       ...S.documentTypeListItems().filter((item) => {
         const id = item.getId() ?? "";

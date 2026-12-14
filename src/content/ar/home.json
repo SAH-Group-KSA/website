@@ -723,7 +723,7 @@
         },
         {
           "label": "التدريب الفردي",
-          "href": "/coaches"
+          "href": "/coaches/group"
         },
         {
           "label": "التدريب الجماعي",
@@ -731,7 +731,7 @@
         },
         {
           "label": "الدورات المسجلة",
-          "href": "/courses"
+          "href": "/coaches/group"
         },
         {
           "label": "انضم إلى المجتمع",
@@ -2563,11 +2563,11 @@
         "body": "تعزّز سعة هيومن الوعي الذاتي وجاهزية القيادة والقدرة التنفيذية—ليقود الإنسان نفسه، ويلهم فريقه، ويصنع أثراً مستداماً في المنظمة.",
         "primaryCta": {
           "label": "استكشف التدريب الفردي",
-          "href": "/coaches"
+          "href": "/coaches/group"
         },
         "secondaryCta": {
           "label": "تصفّح الدورات",
-          "href": "/courses"
+          "href": "/coaches/group"
         },
         "scrollLabel": "اكتشف",
         "orbitAriaLabel": "مسارات سعة هيومن",
@@ -2610,7 +2610,7 @@
         ],
         "cta": {
           "label": "اعثر على مسار التدريب",
-          "href": "/coaches"
+          "href": "/coaches/group"
         }
       },
       "offerings": {
@@ -2620,7 +2620,7 @@
         "items": [
           {
             "id": "1on1",
-            "href": "/coaches",
+            "href": "/coaches/group",
             "title": "تدريب فردي",
             "body": "تصفح المدربين المعتمدين واحجز جلسة تناسب أهدافك وسياقك."
           },
@@ -2632,7 +2632,7 @@
           },
           {
             "id": "courses",
-            "href": "/courses",
+            "href": "/coaches/group",
             "title": "الدورات المسجلة",
             "body": "تعلّم ذاتي مبني على سيناريوهات قيادية حقيقية—وصول دائم من لوحة تحكمك."
           }

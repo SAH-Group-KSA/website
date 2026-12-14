@@ -139,7 +139,7 @@ export function ServicesMegaPanel({
           <div className="nav-mega-foot">
             <span className="nav-mega-foot-label">{copy.humanStripLabel}</span>
             <div className="nav-mega-foot-links" role="group">
-              <LocaleLink href="/coaches" onClick={handlers.onNavigate}>
+              <LocaleLink href="/coaches/group" onClick={handlers.onNavigate}>
                 {copy.humanCoachingLabel}
               </LocaleLink>
               <span aria-hidden="true" className="nav-mega-foot-sep" />
@@ -147,7 +147,7 @@ export function ServicesMegaPanel({
                 {copy.humanGroupLabel}
               </LocaleLink>
               <span aria-hidden="true" className="nav-mega-foot-sep" />
-              <LocaleLink href="/courses" onClick={handlers.onNavigate}>
+              <LocaleLink href="/coaches/group" onClick={handlers.onNavigate}>
                 {copy.humanCoursesLabel}
               </LocaleLink>
             </div>

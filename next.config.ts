@@ -64,6 +64,48 @@ const nextConfig: NextConfig = {
         destination: "/:path*",
         permanent: true,
       },
+      // Retired coach/course catalog pages → SAH Human. `/coaches/group` stays live,
+      // so the `/coaches/:slug` rules exclude it.
+      {
+        source: "/coaches",
+        destination: "/sah-human",
+        permanent: true,
+      },
+      {
+        source: "/coaches/:slug((?!group$)[^/]+)",
+        destination: "/sah-human",
+        permanent: true,
+      },
+      {
+        source: "/courses",
+        destination: "/sah-human",
+        permanent: true,
+      },
+      {
+        source: "/courses/:slug",
+        destination: "/sah-human",
+        permanent: true,
+      },
+      {
+        source: "/en/coaches",
+        destination: "/en/sah-human",
+        permanent: true,
+      },
+      {
+        source: "/en/coaches/:slug((?!group$)[^/]+)",
+        destination: "/en/sah-human",
+        permanent: true,
+      },
+      {
+        source: "/en/courses",
+        destination: "/en/sah-human",
+        permanent: true,
+      },
+      {
+        source: "/en/courses/:slug",
+        destination: "/en/sah-human",
+        permanent: true,
+      },
       {
         source: "/en/studio",
         destination: "/studio",

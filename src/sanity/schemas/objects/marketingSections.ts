@@ -654,65 +654,6 @@ const catalogBreadcrumbs = defineType({
   ],
 });
 
-const catalogDevNotice = defineType({
-  name: "catalogDevNotice",
-  title: "Developer notice",
-  type: "object",
-  fields: [stringField("label"), stringField("body", 3)],
-});
-
-const coachesListLabels = defineType({
-  name: "coachesListLabels",
-  title: "Coaches list labels",
-  type: "object",
-  fields: [
-    stringField("searchPlaceholder"),
-    stringField("searchAriaLabel"),
-    stringField("clearSearchAriaLabel"),
-    stringField("filterAriaLabel"),
-    stringField("countTemplate"),
-    stringField("emptyTitle"),
-    stringField("emptyBody"),
-    stringField("bookSession"),
-    stringField("sessionSuffix"),
-    stringField("reviewsLabel"),
-    defineField({
-      name: "specialties",
-      type: "array",
-      of: [{ type: "string" }],
-    }),
-  ],
-});
-
-export const coachesCatalogPageContent = defineType({
-  name: "coachesCatalogPageContent",
-  title: "Coaches listing (/coaches)",
-  type: "object",
-  fields: [
-    stringField("eyebrow"),
-    stringField("title"),
-    stringField("lead", 3),
-    stringField("breadcrumbCurrent"),
-    defineField({ name: "breadcrumbs", type: "catalogBreadcrumbs" }),
-    defineField({
-      name: "comingSoon",
-      type: "object",
-      fields: [stringField("title"), stringField("body", 3)],
-    }),
-    defineField({ name: "devNotice", type: "catalogDevNotice" }),
-    defineField({ name: "list", type: "coachesListLabels" }),
-    defineField({
-      name: "groupCta",
-      type: "object",
-      fields: [
-        stringField("title"),
-        stringField("body", 3),
-        stringField("button"),
-      ],
-    }),
-  ],
-});
-
 const groupProgramOption = defineType({
   name: "groupProgramOption",
   title: "Group programme option",
@@ -744,7 +685,6 @@ const groupInterestFormLabels = defineType({
     stringField("submitting"),
     stringField("successTitle"),
     stringField("successBody", 3),
-    stringField("browseCoaches"),
   ],
 });
 
@@ -769,62 +709,12 @@ export const coachesGroupCatalogPageContent = defineType({
   ],
 });
 
-export const coursesCatalogPageContent = defineType({
-  name: "coursesCatalogPageContent",
-  title: "Courses listing (/courses)",
-  type: "object",
-  fields: [
-    stringField("title"),
-    stringField("lead", 3),
-    stringField("breadcrumbCurrent"),
-    defineField({ name: "breadcrumbs", type: "catalogBreadcrumbs" }),
-    defineField({
-      name: "comingSoon",
-      type: "object",
-      fields: [stringField("title"), stringField("body", 3)],
-    }),
-    defineField({ name: "devNotice", type: "catalogDevNotice" }),
-    stringField("getAccess"),
-    stringField("lessonsLabel"),
-    stringField("hoursLabel"),
-  ],
-});
-
-export const coachProfileCatalogPageContent = defineType({
-  name: "coachProfileCatalogPageContent",
-  title: "Coach profile chrome (/coaches/[slug])",
-  type: "object",
-  fields: [
-    stringField("breadcrumbCoaches"),
-    stringField("reviewsLabel"),
-    stringField("experienceLabel"),
-    stringField("languagesLabel"),
-    stringField("sessionLabel"),
-    stringField("priceLabel"),
-    stringField("sessionSuffix"),
-    stringField("bookSession"),
-    stringField("aboutTitle"),
-    stringField("credentialsTitle"),
-    stringField("bookSectionTitle"),
-    stringField("bookSectionLead", 3),
-    stringField("authHint", 3),
-    stringField("signIn"),
-    stringField("createAccount"),
-    stringField("authSub", 3),
-    stringField("reviewsTitle"),
-    stringField("reviewsFootnote", 3),
-  ],
-});
-
 export const catalogPagesContent = defineType({
   name: "catalogPagesContent",
   title: "Catalog pages",
   type: "object",
   fields: [
-    defineField({ name: "coaches", type: "coachesCatalogPageContent" }),
     defineField({ name: "coachesGroup", type: "coachesGroupCatalogPageContent" }),
-    defineField({ name: "courses", type: "coursesCatalogPageContent" }),
-    defineField({ name: "coachProfile", type: "coachProfileCatalogPageContent" }),
   ],
 });
 
@@ -856,13 +746,8 @@ export const marketingSectionTypes = [
   journeyExample,
   partnerContent,
   catalogBreadcrumbs,
-  catalogDevNotice,
-  coachesListLabels,
-  coachesCatalogPageContent,
   groupProgramOption,
   groupInterestFormLabels,
   coachesGroupCatalogPageContent,
-  coursesCatalogPageContent,
-  coachProfileCatalogPageContent,
   catalogPagesContent,
 ];

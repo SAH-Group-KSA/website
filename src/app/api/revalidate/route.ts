@@ -3,8 +3,6 @@ import { NextRequest, NextResponse } from "next/server";
 import { env } from "@/lib/env";
 
 const tagMap: Record<string, string> = {
-  coach: "coaches",
-  course: "courses",
   homePage: "home",
   siteSettings: "site-settings",
   pageSeo: "seo",
@@ -21,7 +19,7 @@ const tagMap: Record<string, string> = {
  *         (must be a public URL — not localhost; use Vercel staging/production)
  *   Dataset: staging and/or production (one webhook per dataset, or filter)
  *   Trigger on: Create, Update, Delete
- *   Filter: _type in ["coach", "course", "homePage", "pageSeo", "companyPage", "program"]
+ *   Filter: _type in ["homePage", "pageSeo", "companyPage", "program"]
  *   Projection: {_type}
  *   HTTP method: POST
  */

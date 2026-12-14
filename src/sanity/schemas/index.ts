@@ -1,5 +1,3 @@
-import { coach } from "./coach";
-import { course } from "./course";
 import { companyPage, programDocument } from "./companyPage";
 import { homePage } from "./homePage";
 import { siteSettings } from "./siteSettings";
@@ -18,8 +16,6 @@ export const schemaTypes = [
   localeStringArray,
   ...marketingObjectTypes,
   ...marketingSectionTypes,
-  coach,
-  course,
   homePage,
   siteSettings,
   pageSeo,

@@ -51,9 +51,9 @@ export function isCompanyPath(path: string): boolean {
   );
 }
 
-/** Human product routes that should keep Services → SAH Human active. */
+/** Human product routes (group coaching) that should keep Services → SAH Human active. */
 export function isHumanProductPath(path: string): boolean {
-  return path.startsWith("/coaches") || path.startsWith("/courses");
+  return path.startsWith("/coaches");
 }
 
 /** Valid `?from=` values for program detail return links. */

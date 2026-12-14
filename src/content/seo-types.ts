@@ -14,7 +14,7 @@
  * URL assumptions (localePrefix: as-needed, default ar):
  * - Arabic: `https://sah.com.sa/path`
  * - English: `https://sah.com.sa/en/path`
- * - `path` on PageSeo is always locale-agnostic (`/coaches`, `/`, …)
+ * - `path` on PageSeo is always locale-agnostic (`/coaches/group`, `/`, …)
  */
 
 export type PageSeoKey =
@@ -26,9 +26,7 @@ export type PageSeoKey =
   | "sahSponsor"
   | "legoBySah"
   | "sahImpact"
-  | "coaches"
   | "coachesGroup"
-  | "courses"
   | "communityApply"
   | "privacyPolicy"
   | "termsConditions"
@@ -42,7 +40,7 @@ export interface PageSeo {
   /** Short title for the Metadata API (template appends site name unless absolute). */
   title: string;
   description: string;
-  /** Locale-agnostic path, e.g. `/coaches` or `/`. */
+  /** Locale-agnostic path, e.g. `/coaches/group` or `/`. */
   path: string;
   ogTitle?: string;
   ogDescription?: string;

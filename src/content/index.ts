@@ -54,16 +54,6 @@ import {
 } from "@/lib/sanity";
 
 export {
-  getCoaches,
-  getCoachBySlug,
-  getCoachSlugs,
-} from "./catalog/coaches";
-export {
-  getCourses,
-  getCourseBySlug,
-  getCourseSlugs,
-} from "./catalog/courses";
-export {
   getPrograms,
   getProgramById,
   getProgramIds,
@@ -268,5 +258,3 @@ export async function getAllPageSeo(locale: Locale): Promise<PagesSeoContent> {
 }
 
 export type { PageSeo, PageSeoKey, PagesSeoContent } from "./seo-types";
-export type { Coach } from "@/domain/coach";
-export type { Course } from "@/domain/course";

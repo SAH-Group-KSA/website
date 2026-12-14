@@ -20,22 +20,10 @@
     "path": "/sah-human",
     "ogImage": "/og/og-share.png"
   },
-  "coaches": {
-    "title": "المدربون",
-    "description": "تصفح مدربينا المعتمدين واحجز جلستك الأولى.",
-    "path": "/coaches",
-    "ogImage": "/og/og-share.png"
-  },
   "coachesGroup": {
     "title": "التدريب الجماعي",
     "description": "سجّل اهتمامك بالتدريب الجماعي وسيتواصل معك فريق سعة.",
     "path": "/coaches/group",
-    "ogImage": "/og/og-share.png"
-  },
-  "courses": {
-    "title": "الدورات المسجلة",
-    "description": "تصفح مكتبة الدورات المسجلة واشتر وصولاً دائماً.",
-    "path": "/courses",
     "ogImage": "/og/og-share.png"
   },
   "communityApply": {

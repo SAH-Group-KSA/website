@@ -6,47 +6,6 @@ const breadcrumbs = {
 } as const;
 
 export const catalogPagesEn: CatalogPagesContent = {
-  coaches: {
-    eyebrow: "SAH Human",
-    title: "1:1 Coaching with a Specialist",
-    lead: "Find the right coach for your needs and book your first session directly.",
-    breadcrumbCurrent: "1:1 Coaching",
-    breadcrumbs,
-    comingSoon: {
-      title: "Coming Soon",
-      body: "1:1 coaching is being prepared. Please check back soon — bookings and coach profiles will open here shortly.",
-    },
-    devNotice: {
-      label: "Developer note",
-      body: "Coach listings are powered by Sanity. Booking and payments integrate via Zoho Bookings once configured.",
-    },
-    list: {
-      searchPlaceholder: "Search coaches…",
-      searchAriaLabel: "Search coaches",
-      clearSearchAriaLabel: "Clear search",
-      filterAriaLabel: "Filter by specialty",
-      countTemplate: "{count} coach(es) available",
-      emptyTitle: "No coaches found",
-      emptyBody: "Try adjusting your search or filter.",
-      bookSession: "Book Session",
-      sessionSuffix: "session",
-      reviewsLabel: "reviews",
-      specialties: [
-        "All",
-        "Leadership",
-        "Career",
-        "Business",
-        "Wellbeing",
-        "Communication",
-        "Team",
-      ],
-    },
-    groupCta: {
-      title: "Looking for group coaching?",
-      body: "Register your interest and our team will contact you with available group schedules.",
-      button: "Register Interest",
-    },
-  },
   coachesGroup: {
     title: "Group Coaching",
     lead: "Register your interest and our team will contact you with available groups and schedules.",
@@ -72,7 +31,6 @@ export const catalogPagesEn: CatalogPagesContent = {
       successTitle: "Thank you for your interest!",
       successBody:
         "We've received your request. Our team will contact you within 1-2 business days with available group schedules.",
-      browseCoaches: "Browse Coaches",
     },
     programs: [
       {
@@ -97,104 +55,9 @@ export const catalogPagesEn: CatalogPagesContent = {
       },
     ],
   },
-  courses: {
-    title: "Recorded Courses",
-    lead: "Specialist course library — buy once, access forever from your dashboard.",
-    breadcrumbCurrent: "Courses",
-    breadcrumbs,
-    comingSoon: {
-      title: "Coming Soon",
-      body: "Recorded courses are being prepared. Please check back soon — the course library and enrollment will open here shortly.",
-    },
-    devNotice: {
-      label: "Note",
-      body: "Courses are managed in Sanity. Enrollment, checkout, and video delivery integrate via Supabase, Moyasar/Tamara, and Mux once configured.",
-    },
-    getAccess: "Get Access",
-    viewCourse: "View Course",
-    lessonsLabel: "lessons",
-    hoursLabel: "hrs",
-  },
-  courseProfile: {
-    breadcrumbCourses: "Courses",
-    levelLabel: "Level",
-    durationLabel: "Duration",
-    modulesLabel: "Modules",
-    priceLabel: "Price",
-    curriculumTitle: "Course Curriculum",
-    curriculumLead: "Explore the modules included in this self-paced course.",
-    previewLabel: "Free preview",
-    emptyCurriculum: "The detailed curriculum will be published here soon.",
-    comingSoon: "Coming Soon",
-    purchaseNote:
-      "Course access is not available yet. Checkout will open in a later release.",
-  },
-  coachProfile: {
-    breadcrumbCoaches: "Coaches",
-    reviewsLabel: "reviews",
-    experienceLabel: "Experience:",
-    languagesLabel: "Languages:",
-    sessionLabel: "Session:",
-    priceLabel: "Price:",
-    sessionSuffix: "session",
-    bookSession: "Book a Session",
-    aboutTitle: "About the Coach",
-    credentialsTitle: "Credentials & Certifications",
-    bookSectionTitle: "Book a Session",
-    bookSectionLead:
-      "Select a slot that works for you. Live availability via Zoho Bookings once integrated.",
-    authHint: "You need an account to confirm your booking and complete payment.",
-    signIn: "Sign In",
-    createAccount: "Create Account",
-    authSub: "After signing in, choose a slot and complete payment.",
-    reviewsTitle: "Client Reviews",
-    reviewsFootnote:
-      "* Reviews are placeholder data — will load from Supabase once configured.",
-  },
 };
 
 export const catalogPagesAr: CatalogPagesContent = {
-  coaches: {
-    eyebrow: "سعة هيومن",
-    title: "تدريب فردي مع مدرب متخصص",
-    lead: "اختر المدرب الأنسب لاحتياجاتك واحجز جلستك الأولى مباشرة.",
-    breadcrumbCurrent: "تدريب فردي",
-    breadcrumbs,
-    comingSoon: {
-      title: "قريباً",
-      body: "التدريب الفردي قيد الإعداد. يُرجى العودة قريباً — ستتوفر هنا الملفات الشخصية وحجز الجلسات قريباً.",
-    },
-    devNotice: {
-      label: "ملاحظة للمطورين",
-      body: "قوائم المدربين مُدارة عبر سانِتي. الحجز والدفع يتكاملان مع Zoho Bookings عند الإعداد.",
-    },
-    list: {
-      searchPlaceholder: "ابحث عن مدرب...",
-      searchAriaLabel: "البحث عن مدرب",
-      clearSearchAriaLabel: "مسح البحث",
-      filterAriaLabel: "تصفية حسب التخصص",
-      countTemplate: "{count} مدرب متاح",
-      emptyTitle: "لا توجد نتائج",
-      emptyBody: "جرّب البحث بكلمات أخرى أو تغيير الفلتر.",
-      bookSession: "احجز جلسة",
-      sessionSuffix: "جلسة",
-      reviewsLabel: "تقييم",
-      specialties: [
-        "الكل",
-        "القيادة",
-        "المهني",
-        "الأعمال",
-        "الرفاه",
-        "التواصل",
-        "الفريق",
-      ],
-    },
-    groupCta: {
-      title: "هل تبحث عن تدريب جماعي؟",
-      body: "سجّل اهتمامك وسيتواصل معك فريقنا لمشاركتك جدول الجلسات المتاحة.",
-      button: "سجّل اهتمامك",
-    },
-  },
   coachesGroup: {
     title: "التدريب الجماعي",
     lead: "سجّل اهتمامك وسيتواصل معك فريقنا لمشاركتك المجموعات والجداول المتاحة.",
@@ -220,7 +83,6 @@ export const catalogPagesAr: CatalogPagesContent = {
       successTitle: "شكراً لاهتمامك!",
       successBody:
         "استلمنا طلبك وسيتواصل معك فريقنا خلال 1-2 يوم عمل لمشاركتك الجداول المتاحة.",
-      browseCoaches: "استعرض المدربين",
     },
     programs: [
       {
@@ -244,57 +106,5 @@ export const catalogPagesAr: CatalogPagesContent = {
         desc: "أربع جلسات حول المرونة والطاقة والانتماء.",
       },
     ],
-  },
-  courses: {
-    title: "الدورات المسجلة",
-    lead: "مكتبة دورات متخصصة — اشترِ مرة واحدة، وصول دائم من لوحة تحكمك.",
-    breadcrumbCurrent: "الدورات",
-    breadcrumbs,
-    comingSoon: {
-      title: "قريباً",
-      body: "الدورات المسجلة قيد الإعداد. يُرجى العودة قريباً — ستتوفر هنا مكتبة الدورات والتسجيل قريباً.",
-    },
-    devNotice: {
-      label: "ملاحظة",
-      body: "الدورات مُدارة في سانِتي. التسجيل والدفع والفيديو يتكاملون مع Supabase وMoyasar/Tamara وMux عند الإعداد.",
-    },
-    getAccess: "ابدأ الآن",
-    viewCourse: "عرض الدورة",
-    lessonsLabel: "درس",
-    hoursLabel: "ساعات",
-  },
-  courseProfile: {
-    breadcrumbCourses: "الدورات",
-    levelLabel: "المستوى",
-    durationLabel: "المدة",
-    modulesLabel: "الوحدات",
-    priceLabel: "السعر",
-    curriculumTitle: "محتوى الدورة",
-    curriculumLead: "استعرض الوحدات المشمولة في هذه الدورة الذاتية.",
-    previewLabel: "معاينة مجانية",
-    emptyCurriculum: "سيُنشر المحتوى التفصيلي للدورة هنا قريباً.",
-    comingSoon: "قريباً",
-    purchaseNote: "الوصول إلى الدورة غير متاح حالياً. سيُفتح الدفع في إصدار لاحق.",
-  },
-  coachProfile: {
-    breadcrumbCoaches: "المدربون",
-    reviewsLabel: "تقييم",
-    experienceLabel: "الخبرة:",
-    languagesLabel: "اللغات:",
-    sessionLabel: "مدة الجلسة:",
-    priceLabel: "السعر:",
-    sessionSuffix: "جلسة",
-    bookSession: "احجز جلسة",
-    aboutTitle: "نبذة عن المدرب",
-    credentialsTitle: "المؤهلات والشهادات",
-    bookSectionTitle: "احجز جلستك",
-    bookSectionLead:
-      "اختر موعداً مناسباً. سيظهر هنا جدول متاح من Zoho Bookings بعد الإعداد.",
-    authHint: "تحتاج إلى حساب لإتمام الحجز ومعالجة الدفع.",
-    signIn: "تسجيل الدخول",
-    createAccount: "إنشاء حساب",
-    authSub: "بعد تسجيل الدخول، اختر الموعد وأتمّ الدفع.",
-    reviewsTitle: "آراء العملاء",
-    reviewsFootnote: "* التقييمات مؤقتة. ستُحمَّل من Supabase عند الإعداد.",
   },
 };

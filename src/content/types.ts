@@ -542,46 +542,6 @@ export interface CatalogBreadcrumbs {
   parentHref: string;
 }
 
-export interface CatalogDevNotice {
-  label: string;
-  body: string;
-}
-
-export interface CoachesListLabels {
-  searchPlaceholder: string;
-  searchAriaLabel: string;
-  clearSearchAriaLabel: string;
-  filterAriaLabel: string;
-  /** Use `{count}` as placeholder, e.g. "{count} coaches available". */
-  countTemplate: string;
-  emptyTitle: string;
-  emptyBody: string;
-  bookSession: string;
-  sessionSuffix: string;
-  reviewsLabel: string;
-  specialties: string[];
-}
-
-export interface CoachesCatalogPageContent {
-  eyebrow?: string;
-  title: string;
-  lead: string;
-  breadcrumbCurrent: string;
-  breadcrumbs: CatalogBreadcrumbs;
-  /** Shown when the coaches catalog is gated as coming soon. */
-  comingSoon: {
-    title: string;
-    body: string;
-  };
-  devNotice: CatalogDevNotice;
-  list: CoachesListLabels;
-  groupCta: {
-    title: string;
-    body: string;
-    button: string;
-  };
-}
-
 export interface GroupProgramOption {
   id: string;
   title: string;
@@ -604,7 +564,6 @@ export interface GroupInterestFormLabels {
   submitting: string;
   successTitle: string;
   successBody: string;
-  browseCoaches: string;
 }
 
 export interface CoachesGroupCatalogPageContent {
@@ -620,64 +579,8 @@ export interface CoachesGroupCatalogPageContent {
   programs: GroupProgramOption[];
 }
 
-export interface CoursesCatalogPageContent {
-  title: string;
-  lead: string;
-  breadcrumbCurrent: string;
-  breadcrumbs: CatalogBreadcrumbs;
-  /** Shown when the courses catalog is gated as coming soon. */
-  comingSoon: {
-    title: string;
-    body: string;
-  };
-  devNotice: CatalogDevNotice;
-  getAccess: string;
-  viewCourse: string;
-  lessonsLabel: string;
-  hoursLabel: string;
-}
-
-export interface CourseProfileCatalogPageContent {
-  breadcrumbCourses: string;
-  levelLabel: string;
-  durationLabel: string;
-  modulesLabel: string;
-  priceLabel: string;
-  curriculumTitle: string;
-  curriculumLead: string;
-  previewLabel: string;
-  emptyCurriculum: string;
-  comingSoon: string;
-  purchaseNote: string;
-}
-
-export interface CoachProfileCatalogPageContent {
-  breadcrumbCoaches: string;
-  reviewsLabel: string;
-  experienceLabel: string;
-  languagesLabel: string;
-  sessionLabel: string;
-  priceLabel: string;
-  sessionSuffix: string;
-  bookSession: string;
-  aboutTitle: string;
-  credentialsTitle: string;
-  bookSectionTitle: string;
-  bookSectionLead: string;
-  authHint: string;
-  signIn: string;
-  createAccount: string;
-  authSub: string;
-  reviewsTitle: string;
-  reviewsFootnote: string;
-}
-
 export interface CatalogPagesContent {
-  coaches: CoachesCatalogPageContent;
   coachesGroup: CoachesGroupCatalogPageContent;
-  courses: CoursesCatalogPageContent;
-  courseProfile: CourseProfileCatalogPageContent;
-  coachProfile: CoachProfileCatalogPageContent;
 }
 
 /** Desktop mega-menu copy for Services / Explore panels. */
@@ -849,7 +752,7 @@ export interface SiteContent {
   methodSteps: MethodStep[];
   journeyExamples: JourneyExample[];
   partners: Partner[];
-  /** Copy for coaches/courses catalog routes and coach profile chrome. */
+  /** Copy for the group coaching page (`/coaches/group`). */
   catalogPages?: CatalogPagesContent;
 }
 

@@ -20,22 +20,10 @@
     "path": "/sah-human",
     "ogImage": "/og/og-share.png"
   },
-  "coaches": {
-    "title": "Coaches",
-    "description": "Browse our certified coaches and book your first session.",
-    "path": "/coaches",
-    "ogImage": "/og/og-share.png"
-  },
   "coachesGroup": {
     "title": "Group Coaching",
     "description": "Register your interest in group coaching and the SAH team will contact you.",
     "path": "/coaches/group",
-    "ogImage": "/og/og-share.png"
-  },
-  "courses": {
-    "title": "Recorded Courses",
-    "description": "Browse our recorded course library and purchase lifetime access.",
-    "path": "/courses",
     "ogImage": "/og/og-share.png"
   },
   "communityApply": {

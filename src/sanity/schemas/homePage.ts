@@ -6,7 +6,7 @@ const GROUPS = [
   { name: "homepage", title: "Homepage sections" },
   { name: "discovery", title: "Discovery page (/discovery)" },
   { name: "community", title: "Community (/community/apply)" },
-  { name: "catalog", title: "Catalog pages (coaches & courses)" },
+  { name: "catalog", title: "Catalog pages (group coaching)" },
 ] as const;
 
 export const homePage = defineType({
@@ -205,7 +205,7 @@ export const homePage = defineType({
       title: "Catalog pages",
       type: "catalogPagesContent",
       group: "catalog",
-      description: "Copy for /coaches, /coaches/group, /courses, and coach profiles.",
+      description: "Copy for the group coaching page (/coaches/group).",
     }),
     defineField({
       name: "notes",

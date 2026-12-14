@@ -39,7 +39,7 @@ async function main() {
       { locale },
     );
     const catalogPages = catalog?.catalogPages as Record<string, unknown> | undefined;
-    if (!catalogPages?.coaches || !catalogPages?.courses) {
+    if (!catalogPages?.coachesGroup) {
       console.error(`[validate] Missing catalogPages on homePage for ${locale}`);
       errors += 1;
     } else {

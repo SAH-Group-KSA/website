@@ -5,7 +5,7 @@ Guidance for Claude Code (and any other AI agent) working in this repository.
 ## Project Purpose
 
 SAH Group marketing/platform website — a bilingual (Arabic/English) hybrid multi-page site
-presenting SAH Group's sub-brands/entities (coaching, courses, programs, community) with lead
+presenting SAH Group's sub-brands/entities (programs, group coaching, community) with lead
 capture, planned authenticated dashboard, and planned bookings/payments. The site is mid-migration
 from a static-content prototype toward a fully CMS- and backend-integrated platform. Most backend
 integrations are scaffolded behind feature flags but not yet live in production — treat this as a
@@ -32,7 +32,7 @@ says otherwise.
 - There is **no `middleware.ts`** — Next.js 16 uses `src/proxy.ts` instead. This is where locale
   routing side effects, dashboard "not ready" redirects, and Supabase auth guarding happen.
 - Content resolution is centralized in `src/content/index.ts`. Pages call functions like
-  `getContent`, `getPageSeo`, `getCoaches`, `getCourses`, `getProgramById` — these functions
+  `getContent`, `getPageSeo`, `getProgramById` — these functions
   internally branch on the `FEATURE_CMS` flag to either read static JSON/TS records
   (`src/content/{ar,en}/**`, `src/content/catalog/**`) or fetch from Sanity
   (`src/lib/sanity.ts` GROQ queries + `src/content/mappers/**`). **Do not fetch Sanity or static
@@ -47,15 +47,15 @@ says otherwise.
 
 | Path | Contents |
 |---|---|
-| `src/app/[locale]/**` | Localized public routes (home, coaches, courses, company, dashboard, auth, community, discovery, program) |
+| `src/app/[locale]/**` | Localized public routes (home, coaches/group, apply-as-coach, company, dashboard, auth, community, discovery, program) |
 | `src/app/api/**` | Route handlers (Zoho lead routes, newsletter, auth onboard/profile, Sanity revalidate webhook) |
 | `src/app/auth/**`, `src/app/studio/**` | Non-localized routes: Supabase auth callback, embedded Sanity Studio |
 | `src/content/**` | Static bilingual content, catalog records, Sanity→domain mappers, SEO content — the single content-resolution layer |
 | `src/sanity/**` | Sanity schemas, Studio config, i18n plugin wiring |
 | `src/adapters/**` | External service wrappers (`supabase/`, `zoho/`, `payments/`, `video/`, `analytics/`) |
-| `src/domain/**` | Types-only domain models (lead, money, coach, course) |
+| `src/domain/**` | Types-only domain models (lead, money) |
 | `src/lib/**` | Cross-cutting utilities: `features.ts`, `seo.ts`, `sanity.ts`, `supabase*.ts`, `zoho.ts`, `onboard-user.ts`, `dashboard-availability.ts`, `email.ts` |
-| `src/components/**` | UI, grouped by domain (`ui/`, `sections/`, `layout/`, `entities/`, `interactions/`, `journey/`, `method/`, `programs/`, `forms/`, `auth/`, `coaches/`, `courses/`, `dashboard/`, `discovery/`, `community/`, `company/`, `seo/`) |
+| `src/components/**` | UI, grouped by domain (`ui/`, `sections/`, `layout/`, `entities/`, `interactions/`, `journey/`, `method/`, `programs/`, `forms/`, `auth/`, `coaches/` (group-coaching and coach-application forms only), `dashboard/`, `discovery/`, `community/`, `company/`, `seo/`) |
 | `src/i18n/**` | `next-intl` routing config and request config |
 | `src/styles/**` | Design tokens and prototype-parity CSS, loaded in a fixed order (see Styling Conventions) |
 | `messages/{ar,en}.json` | `next-intl` UI copy — **separate from** `src/content/{ar,en}/**`, which holds page/marketing content and SEO. Keep both in sync manually when adding user-facing strings; there is no automated check for drift. |
@@ -88,10 +88,10 @@ says otherwise.
 - When adding a new user-facing string, add it to **both** the correct locale files, in both
   languages, in the same request/PR. There is no automated parity check between `ar.json` and
   `en.json`, or between the two content systems.
-- Coach/course Sanity documents use inline bilingual fields (e.g. `name.en`/`name.ar`) rather than
-  paired localized documents — unlike `homePage`, `siteSettings`, `pageSeo`, `companyPage`, and
-  `program`, which use the `documentInternationalization` plugin. This is intentional; don't
-  "fix" it to match the other types without confirming with the team first.
+- `homePage`, `siteSettings`, `pageSeo`, `companyPage`, and `program` are paired localized
+  documents via the `documentInternationalization` plugin. (Coach/course documents used inline
+  bilingual fields instead, but those types were removed on 2026-12-14 — see "Coaches and
+  courses" under Important Business Rules.)
 
 ## RTL Requirements
 
@@ -110,13 +110,12 @@ says otherwise.
 
 - Client + all GROQ queries live in `src/lib/sanity.ts` (`useCdn: false` deliberately — comment
   notes the CDN can serve stale cleared fields). `apiVersion` is pinned; bump deliberately.
-- Schemas: `src/sanity/schemas/**` — `coach`, `course`, `homePage`, `companyPage`, `siteSettings`,
+- Schemas: `src/sanity/schemas/**` — `homePage`, `companyPage`, `siteSettings`,
   `pageSeo`, `documentLocalePair`, plus shared field objects under `objects/`
   (`localeString`/`localeText`/`localeStringArray`/`localePortableText`,
   `marketingPrimitives.ts`, `marketingSections.ts`).
 - Studio config: `src/sanity/sanity.config.ts` — `structureTool`, `muxInput` (video), and
-  `documentInternationalization` scoped to `["homePage","siteSettings","pageSeo","companyPage","program"]`
-  only (see localization note above for why `coach`/`course` are excluded).
+  `documentInternationalization` scoped to `["homePage","siteSettings","pageSeo","companyPage","program"]`.
 - Content resolution: `FEATURE_CMS=0` (default) serves static JSON/TS content;
   `FEATURE_CMS=1` serves Sanity, mapped into the same shapes via `src/content/mappers/**` so
   downstream components are CMS-agnostic. Even in CMS mode, `catalogPages` and some chrome
@@ -179,7 +178,7 @@ says otherwise.
 | Zoho Bookings | **Stubbed — not implemented** | `src/adapters/zoho/bookings.ts` returns `not_configured` unconditionally regardless of `FEATURE_BOOKINGS` |
 | Zoho SalesIQ | Scaffolded, flag-gated (`FEATURE_SALESIQ`) | Chat widget |
 | Moyasar / Tamara payments | **Stubbed — not implemented** | `src/adapters/payments/**` returns `not_configured` unconditionally regardless of `FEATURE_CHECKOUT`. Comment explicitly forbids introducing Stripe. |
-| Mux video | Scaffolded, flag-gated (`FEATURE_VIDEO`) | Via `sanity-plugin-mux-input`; course GROQ query resolves `video.asset->{playbackId, assetId, status}` |
+| Mux video | Scaffolded, flag-gated (`FEATURE_VIDEO`) | Via `sanity-plugin-mux-input`; the plugin is still registered in the Studio config, but no schema uses a video field now that the `course` type is removed |
 
 Before telling me an integration "works," check whether the code path after the feature-flag
 check actually calls the external API, or just returns `not_configured` — payments and bookings
@@ -259,7 +258,7 @@ values only) in the same change.
 - All SEO logic funnels through `src/lib/seo.ts` — `buildPageMetadata()` /
   `buildMetadataFromPageSeo()` build the full Next.js `Metadata` object (canonical, hreflang,
   OpenGraph, Twitter, robots, search-engine verification), and JSON-LD builders exist for
-  Organization, WebSite, FAQPage, Person, Course, Service, ItemList, BreadcrumbList.
+  Organization, WebSite, FAQPage, Service, ItemList, BreadcrumbList.
 - **Do not fetch SEO data from Sanity/CMS directly inside a page.** Per the header comment in
   `src/lib/seo.ts`, SEO content must be mapped into the static `PageSeo` type first
   (`src/content/seo-types.ts`, `src/content/mappers/pageSeo.ts`) — this constraint is intentional,
@@ -303,27 +302,31 @@ values only) in the same change.
 
 - Arabic is the primary/default locale — when in doubt about a UX or copy decision, Arabic is the
   canonical experience and English is the secondary one.
+- **Coaches and courses (decided 2026-12-14):** the website does not offer coaches or courses
+  directly. The `/coaches`, `/coaches/[slug]`, `/courses` and `/courses/[slug]` pages, the Sanity
+  `coach`/`course` types, their mappers/queries/seed scripts and the static catalogs were removed.
+  The old URLs permanently redirect to `/sah-human` (`next.config.ts`). `/coaches/group` (group
+  coaching interest form) and `/apply-as-coach` remain. Don't rebuild catalog pages or these
+  Sanity types unless I reopen it.
 - Payment provider is **Moyasar + Tamara only** — never introduce Stripe or another payment
   provider without explicit approval.
 - Bookings and payments are currently non-functional by design (stubbed) — don't "fix" them by
-  wiring in a real implementation without discussing scope, since the coaches/courses approach
-  itself may be redesigned (see below).
+  wiring in a real implementation without discussing scope.
 - `profiles.id` is the only writable link between Supabase Auth and app data; email changes must
   go through Supabase Auth, never be written directly to `profiles`.
 
 ## Things That Must NOT Be Changed Without Asking Me First
 
-- The coaches/courses data model, Sanity schema shape, and any booking-adjacent code — this whole
-  area is under active reconsideration and may be redesigned after client discussions. Don't
-  refactor, "fix," or extend it based on current assumptions without checking in first.
+- Any booking-adjacent code, the `/dashboard/courses` and `/dashboard/bookings` pages, and the
+  payment/booking stubs — still unresolved after coaches/courses were removed from the site
+  (see Important Business Rules). Don't refactor, "fix," or extend them without checking in first.
 - Anything documented in `UI_ARCHITECTURE_GUIDE.md` or `IMPLEMENTATION_STATUS.md` — these are no
   longer fully authoritative; some documented approaches are known to need revision. Treat them as
   historical context, not a spec, and confirm with me before implementing something "because the
   guide says so."
 - `localeDetection: false` and the hand-rolled locale rewrite/redirect scheme in
   `next.config.ts` / `src/i18n/routing.ts` — these were deliberate choices, not oversights.
-- The `documentInternationalization` schema scope in `src/sanity/sanity.config.ts` (excluding
-  `coach`/`course`) — intentional, tied to the coaches/courses redesign question above.
+- The `documentInternationalization` schema scope in `src/sanity/sanity.config.ts`.
 - `sync-sanity-datasets.mts` — never run against `production`, and never wire it into any
   automated pipeline, without explicit sign-off.
 - Payment provider choice (Moyasar/Tamara, not Stripe) and the `FEATURE_*` flag defaults (all off).
@@ -373,8 +376,6 @@ npm run format / format:check        # Prettier
 npm run typecheck                    # tsc --noEmit
 
 # Sanity seed/migration scripts (one-off, run deliberately)
-npm run seed:coaches
-npm run seed:courses
 npm run seed:page-seo
 npm run seed:marketing
 npm run migrate:translation-metadata

@@ -8,6 +8,13 @@ re-verify citations before relying on exact line numbers after future edits. See
 
 No application code was modified in producing this document.
 
+> **Update 2026-12-14:** coaches and courses are no longer offered on the website. The
+> `/coaches`, `/coaches/[slug]`, `/courses` and `/courses/[slug]` pages, the Sanity `coach`/`course`
+> types, their mappers and queries, and the static catalogs were removed (old URLs redirect to
+> `/sah-human`; `/coaches/group` and `/apply-as-coach` remain). Sections below about those routes,
+> `COACHES_QUERY`/`COURSES_QUERY` and the coach/course mappers are **historical**. See
+> [`CLAUDE.md`](../CLAUDE.md) for the current rules.
+
 ---
 
 ## Global Notes That Apply Across Routes

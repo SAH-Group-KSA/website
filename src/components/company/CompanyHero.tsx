@@ -4,6 +4,7 @@ import { AppImage } from "@/components/ui/AppImage";
 import { Button } from "@/components/ui/Button";
 import { Container } from "@/components/ui/Container";
 import { LocaleLink } from "@/components/ui/LocaleLink";
+import { externalLinkProps, isExternalOrHashHref } from "@/lib/utils";
 
 type Props = {
   data: EntityPageContent["hero"];
@@ -70,8 +71,8 @@ export function CompanyHero({ data, entity, offerings }: Props) {
             <ul className="entity-home-hero-links">
               {offerings.map((offer) => (
                 <li key={offer.id}>
-                  {offer.href.startsWith("#") ? (
-                    <a href={offer.href}>
+                  {isExternalOrHashHref(offer.href) ? (
+                    <a href={offer.href} {...externalLinkProps(offer.href)}>
                       <span>{offer.title}</span>
                       <span aria-hidden="true">→</span>
                     </a>

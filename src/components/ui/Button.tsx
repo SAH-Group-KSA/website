@@ -4,7 +4,12 @@ import type {
   ReactNode,
 } from "react";
 import { LocaleLink } from "@/components/ui/LocaleLink";
-import { cn, isAppPathHref, isExternalOrHashHref } from "@/lib/utils";
+import {
+  cn,
+  externalLinkProps,
+  isAppPathHref,
+  isExternalOrHashHref,
+} from "@/lib/utils";
 
 type Variant = "primary" | "gold" | "ghost" | "dark" | "outline" | "outline-dark";
 type Size = "md" | "sm";
@@ -26,7 +31,7 @@ export type ButtonProps = ButtonAsButton | ButtonAsAnchor;
 
 /**
  * Prototype `.button` + `.button-*` modifiers.
- * Internal paths use LocaleLink; hash/external URLs use a plain `<a>`.
+ * Internal paths use LocaleLink; hash/external URLs use a plain `<a>` (web URLs open in a new tab).
  */
 export function Button({
   variant = "primary",
@@ -47,7 +52,7 @@ export function Button({
 
     if (isExternalOrHashHref(href) || !isAppPathHref(href)) {
       return (
-        <a href={href} className={classes} {...rest}>
+        <a href={href} className={classes} {...externalLinkProps(href)} {...rest}>
           {children}
         </a>
       );

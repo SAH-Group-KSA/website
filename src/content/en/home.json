@@ -722,16 +722,12 @@
           "href": "/discovery"
         },
         {
-          "label": "1:1 Coaching",
-          "href": "/coaches/group"
-        },
-        {
           "label": "Group Coaching",
           "href": "/coaches/group"
         },
         {
           "label": "Recorded Courses",
-          "href": "/coaches/group"
+          "href": "https://learn.sah.com.sa/lms/courses"
         },
         {
           "label": "Join Us",
@@ -2557,12 +2553,12 @@
         "subtitle": "People & Leadership Development",
         "body": "SAH Human strengthens self-awareness, leadership readiness, and executive capability—so people can lead themselves, inspire their teams, and deliver lasting impact across organizations.",
         "primaryCta": {
-          "label": "Explore 1:1 Coaching",
+          "label": "Explore Group Coaching",
           "href": "/coaches/group"
         },
         "secondaryCta": {
           "label": "Browse Courses",
-          "href": "/coaches/group"
+          "href": "https://learn.sah.com.sa/lms/courses"
         },
         "scrollLabel": "Discover",
         "orbitAriaLabel": "SAH Human pathways",
@@ -2604,21 +2600,15 @@
           }
         ],
         "cta": {
-          "label": "Find your coaching path",
+          "label": "Explore group coaching",
           "href": "/coaches/group"
         }
       },
       "offerings": {
         "eyebrow": "How You Can Work with SAH Human",
-        "title": "Three pathways into leadership growth",
-        "intro": "Choose the format that fits your pace and context—dedicated coaching, peer cohorts, or self-paced courses.",
+        "title": "Two pathways into leadership growth",
+        "intro": "Choose the format that fits your pace and context—peer cohorts or self-paced courses.",
         "items": [
-          {
-            "id": "1on1",
-            "href": "/coaches/group",
-            "title": "1:1 Coaching",
-            "body": "Browse certified coaches and book a session matched to your goals and context."
-          },
           {
             "id": "group",
             "href": "/coaches/group",
@@ -2627,9 +2617,9 @@
           },
           {
             "id": "courses",
-            "href": "/coaches/group",
+            "href": "https://learn.sah.com.sa/lms/courses",
             "title": "Recorded Courses",
-            "body": "Self-paced learning built around real leadership scenarios—lifetime access from your dashboard."
+            "body": "Self-paced learning built around real leadership scenarios—learn on your own schedule on the SAH learning platform."
           }
         ]
       },
@@ -2655,7 +2645,7 @@
       "faq": {
         "eyebrow": "Before You Begin",
         "title": "Common questions about SAH Human",
-        "intro": "Straight answers about coaching, courses, and how to get started with SAH Human.",
+        "intro": "Straight answers about group coaching, courses, and how to get started with SAH Human.",
         "items": [
           {
             "id": "human-faq-1",
@@ -2664,8 +2654,8 @@
           },
           {
             "id": "human-faq-2",
-            "question": "How do I choose between 1:1 coaching, group coaching, and courses?",
-            "answer": "1:1 coaching is best for personalised goals and accountability. Group coaching suits shared growth with peers. Recorded courses fit self-paced learning you can revisit anytime. Start with Discovery if you are unsure."
+            "question": "How do I choose between group coaching and courses?",
+            "answer": "Group coaching suits shared growth with peers. Recorded courses fit self-paced learning you can revisit anytime. Start with Discovery if you are unsure."
           },
           {
             "id": "human-faq-3",
@@ -2675,7 +2665,7 @@
           {
             "id": "human-faq-4",
             "question": "How do I get started?",
-            "answer": "Browse coaches to book a session, register interest in group coaching, explore recorded courses, or start a discovery request so the SAH team can recommend the right pathway."
+            "answer": "Register interest in group coaching, explore recorded courses, or start a discovery request so the SAH team can recommend the right pathway."
           }
         ]
       },
@@ -3360,7 +3350,6 @@
     "servicesCtaHref": "/discovery",
     "servicesExploreLabel": "Explore",
     "humanStripLabel": "SAH Human pathways",
-    "humanCoachingLabel": "1:1 Coaching",
     "humanGroupLabel": "Group Coaching",
     "humanCoursesLabel": "Recorded Courses",
     "exploreEyebrow": "Know Us",

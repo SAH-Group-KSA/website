@@ -1441,7 +1441,8 @@ html[dir="rtl"] .nav-dropdown-panel {
 
 .entity-home-offerings {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  /* --offering-columns is set per page from the item count (default 3). */
+  grid-template-columns: repeat(var(--offering-columns, 3), minmax(0, 1fr));
   gap: var(--grid-gap-sm);
   margin-top: var(--space-content);
 }

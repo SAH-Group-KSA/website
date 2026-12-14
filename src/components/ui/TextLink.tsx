@@ -1,6 +1,6 @@
 import type { AnchorHTMLAttributes, ButtonHTMLAttributes, ReactNode } from "react";
 import { LocaleLink } from "@/components/ui/LocaleLink";
-import { cn, isAppPathHref, isExternalOrHashHref } from "@/lib/utils";
+import { cn, externalLinkProps, isAppPathHref, isExternalOrHashHref } from "@/lib/utils";
 
 type Common = {
   className?: string;
@@ -39,7 +39,7 @@ export function TextLink(props: TextLinkProps) {
 
   if (isExternalOrHashHref(href) || !isAppPathHref(href)) {
     return (
-      <a href={href} className={classes} {...anchorRest}>
+      <a href={href} className={classes} {...externalLinkProps(href)} {...anchorRest}>
         {children}
       </a>
     );

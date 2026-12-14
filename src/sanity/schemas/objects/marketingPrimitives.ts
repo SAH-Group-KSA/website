@@ -231,7 +231,12 @@ export const megaNavContent = defineType({
     defineField({ name: "servicesCtaHref", type: "string" }),
     defineField({ name: "servicesExploreLabel", type: "string" }),
     defineField({ name: "humanStripLabel", type: "string" }),
-    defineField({ name: "humanCoachingLabel", type: "string" }),
+    defineField({
+      name: "humanCoachingLabel",
+      type: "string",
+      hidden: true,
+      deprecated: { reason: "1:1 coaching link was removed from the mega menu." },
+    }),
     defineField({ name: "humanGroupLabel", type: "string" }),
     defineField({ name: "humanCoursesLabel", type: "string" }),
     defineField({ name: "exploreEyebrow", type: "string" }),

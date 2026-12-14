@@ -15,6 +15,9 @@ const socialProfiles = SOCIAL_PROFILES.filter((profile) =>
   /^https:\/\//.test(profile.url),
 );
 
+/** SAH learning platform (LMS) course catalogue — "Recorded Courses" CTAs point here. */
+export const LMS_COURSES_URL = "https://learn.sah.com.sa/lms/courses";
+
 export const siteConfig: SiteConfig = {
   name: "SAH Group",
   url: "https://sah.com.sa",

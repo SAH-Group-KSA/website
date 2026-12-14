@@ -3,7 +3,8 @@
 import type { ReactNode } from "react";
 import type { MegaNavContent, MegaNavEntity, NavItem } from "@/content/types";
 import type { Locale } from "@/types/locale";
-import { cn } from "@/lib/utils";
+import { LMS_COURSES_URL } from "@/lib/constants";
+import { cn, externalLinkProps } from "@/lib/utils";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 
 type LinkHandlers = {
@@ -140,16 +141,16 @@ export function ServicesMegaPanel({
             <span className="nav-mega-foot-label">{copy.humanStripLabel}</span>
             <div className="nav-mega-foot-links" role="group">
               <LocaleLink href="/coaches/group" onClick={handlers.onNavigate}>
-                {copy.humanCoachingLabel}
-              </LocaleLink>
-              <span aria-hidden="true" className="nav-mega-foot-sep" />
-              <LocaleLink href="/coaches/group" onClick={handlers.onNavigate}>
                 {copy.humanGroupLabel}
               </LocaleLink>
               <span aria-hidden="true" className="nav-mega-foot-sep" />
-              <LocaleLink href="/coaches/group" onClick={handlers.onNavigate}>
+              <a
+                href={LMS_COURSES_URL}
+                onClick={handlers.onNavigate}
+                {...externalLinkProps(LMS_COURSES_URL)}
+              >
                 {copy.humanCoursesLabel}
-              </LocaleLink>
+              </a>
             </div>
           </div>
         </div>

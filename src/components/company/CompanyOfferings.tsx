@@ -4,6 +4,7 @@ import { Container } from "@/components/ui/Container";
 import { LocaleLink } from "@/components/ui/LocaleLink";
 import { Section } from "@/components/ui/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import { externalLinkProps, isExternalOrHashHref } from "@/lib/utils";
 
 type Props = {
   data: EntityPageContent["offerings"];
@@ -19,9 +20,9 @@ function OfferingLink({
   className: string;
   children: ReactNode;
 }) {
-  if (href.startsWith("#")) {
+  if (isExternalOrHashHref(href)) {
     return (
-      <a href={href} className={className}>
+      <a href={href} className={className} {...externalLinkProps(href)}>
         {children}
       </a>
     );
@@ -54,7 +55,12 @@ export function CompanyOfferings({ data, entityColor }: Props) {
         <div
           className="entity-home-offerings reveal"
           data-delay="80"
-          style={{ "--entity-color": entityColor } as CSSProperties}
+          style={
+            {
+              "--entity-color": entityColor,
+              "--offering-columns": Math.min(Math.max(data.items.length, 1), 3),
+            } as CSSProperties
+          }
         >
           {data.items.map((offer) => (
             <OfferingLink

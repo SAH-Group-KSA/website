@@ -8,6 +8,7 @@ import {
 import type { FooterLink } from "@/content/types";
 import type { Locale } from "@/types/locale";
 import { siteConfig } from "@/lib/constants";
+import { externalLinkProps } from "@/lib/utils";
 import { NewsletterForm } from "@/components/forms/NewsletterForm";
 import { AppImage } from "@/components/ui/AppImage";
 import { Container } from "@/components/ui/Container";
@@ -26,7 +27,11 @@ function FooterNavLink({ link, locale }: { link: FooterLink; locale: Locale }) {
     return <a href={resolveHashHref(link.href, locale)}>{link.label}</a>;
   }
   if (link.href.startsWith("mailto:") || link.href.startsWith("http")) {
-    return <a href={link.href}>{link.label}</a>;
+    return (
+      <a href={link.href} {...externalLinkProps(link.href)}>
+        {link.label}
+      </a>
+    );
   }
   return <LocaleLink href={link.href as `/${string}`}>{link.label}</LocaleLink>;
 }

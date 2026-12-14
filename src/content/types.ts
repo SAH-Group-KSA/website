@@ -592,7 +592,6 @@ export interface MegaNavContent {
   servicesCtaHref: string;
   servicesExploreLabel: string;
   humanStripLabel: string;
-  humanCoachingLabel: string;
   humanGroupLabel: string;
   humanCoursesLabel: string;
   exploreEyebrow: string;

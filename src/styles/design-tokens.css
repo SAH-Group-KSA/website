@@ -185,11 +185,8 @@
   --container-md: min(980px, calc(100% - var(--container-pad-md)));
   --container-sm: min(580px, calc(100% - var(--container-pad-sm)));
   --section-heading-max: 760px;
-  --auth-card-max: 460px;
   --modal-max: 900px;
   --modal-contact-max: 590px;
-  --dashboard-nav-width: 268px;
-  --dashboard-nav-width-collapsed: 84px;
   --content-max-md: 680px;
   --content-max-lg: 960px;
 

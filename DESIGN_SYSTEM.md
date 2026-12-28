@@ -87,7 +87,7 @@ Fixed on `:root` for cards/orbit/programs. Registry: `ENTITY_UI_COLORS` in [`src
 
 | Role | Rule | Token |
 |---|---|---|
-| **H1** | `h1`, `.page-hero h1`, `.auth-title` | `--fs-h1` |
+| **H1** | `h1`, `.page-hero h1` | `--fs-h1` |
 | **H1 display** | `.hero h1` only | `--fs-hero` (same typeface/weight) |
 | **H2** | all `h2` + section title classes | `--fs-h2` |
 | **H3** | all `h3` | `--fs-h3` |
@@ -147,7 +147,6 @@ Icon gap: `--btn-gap` → `--space-2` (8px)
 | `--container` | `min(1180px, 100% - 40px)` → md/sm at 1100 / 620 |
 | `--section-heading-max` | `760px` |
 | `--content-max-md` | `680px` |
-| `--auth-card-max` | `460px` |
 | `--modal-max` | `900px` |
 
 Classes: `.container` (live) · `.ds-container` (token helper)  
@@ -197,7 +196,7 @@ Helpers: `.ds-section`, `.ds-grid`, `.ds-grid-md`, `.ds-grid-lg`
 |---|---|---|
 | Marketing / profile cards | `--card-pad` | 28px |
 | Compact / list / media bodies | `--card-pad-sm` | 20px |
-| Auth / apply shells | `--card-pad-lg` | 40px |
+| Apply shells | `--card-pad-lg` | 40px |
 
 ---
 
@@ -218,10 +217,10 @@ Helpers: `.ds-section`, `.ds-grid`, `.ds-grid-md`, `.ds-grid-lg`
 | Token | Value | Typical use |
 |---|---|---|
 | `--radius-xs` | 8px | Small controls |
-| `--radius-sm` | 12px | Auth inputs, avatars square |
+| `--radius-sm` | 12px | Inputs, avatars square |
 | `--radius-md` | 16px | Challenge / principle cards |
 | `--radius` | 22px | Default marketing cards |
-| `--radius-lg` | 34px | Auth card, journey shell |
+| `--radius-lg` | 34px | Journey shell |
 | `--radius-pill` | 999px | Buttons, chips |
 | `--radius-card-compact` | 14px | Entity cards |
 | `--radius-card-program` | 18px | Program cards / toolbar / contact form shell |
@@ -239,7 +238,7 @@ Tailwind: `rounded-sm`, `rounded`, `rounded-lg`, `rounded-pill`, `rounded-modal`
 |---|---|
 | `--shadow-xs` | Subtle elevation |
 | `--shadow-sm` | Buttons, card hover |
-| `--shadow-md` | Auth card, gold hover |
+| `--shadow-md` | Gold hover |
 | `--shadow-dark` | Dark panels, orbit |
 | `--shadow-modal` | Dialog |
 | `--shadow-dropdown` | Nav dropdown |
@@ -273,7 +272,7 @@ Opt-in helpers: `.ds-lift-button`, `.ds-lift-card`, `.ds-card-interactive`
 | Token | Use |
 |---|---|
 | `--focus-ring` | 3px gold halo — **marketing / contact / newsletter (light)** |
-| `--focus-ring-strong` | 4px gold halo — **product** (auth, apply, discovery, search, profile) |
+| `--focus-ring-strong` | 4px gold halo — **product** (apply, discovery, search) |
 | `--focus-ring-error` | Error halo |
 | `--focus-ring-on-dark` | Inset 2px gold — **inputs on deep/footer chrome** |
 | `--focus-border` | `--gold` |
@@ -291,7 +290,7 @@ Respect `prefers-reduced-motion` (already in prototype CSS; skeletons stop anima
 
 ## Input styles
 
-**Product standard** (auth / apply / profile):
+**Product standard** (apply):
 
 - Padding `13×14` · radius `--radius-sm` · bg `--surface`  
 - Focus: gold border + `--focus-ring-strong`  
@@ -299,7 +298,7 @@ Respect `prefers-reduced-motion` (already in prototype CSS; skeletons stop anima
 - Label: `.75rem` / semibold / `--muted`
 
 Classes: `.ds-label`, `.ds-input`, `.ds-textarea`, `.ds-select`  
-Live: `.auth-form`, `.apply-form`, `.profile-form`, `.contact-form` (legacy 10px radius — keep as-is)
+Live: `.apply-form`, `.contact-form` (legacy 10px radius — keep as-is)
 
 ---
 
@@ -309,7 +308,7 @@ Live: `.auth-form`, `.apply-form`, `.profile-form`, `.contact-form` (legacy 10px
 |---|---|---|
 | Marketing card | `.entity-card`, `.solution-card`, … | `.ds-card` |
 | Interactive hover | most product cards | `.ds-card-interactive` |
-| Large shell | `.auth-card`, `.apply-card` | `.ds-card-lg` |
+| Large shell | `.apply-card` | `.ds-card-lg` |
 | Compact | entity 14px | `.ds-card-compact` |
 
 Do not force-migrate existing card class radii in one pass — use tokens for **new** work.

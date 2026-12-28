@@ -93,29 +93,6 @@ export function salesIqSetInfo(info: SalesIqVisitorInfo): void {
   whenSalesIqReady((api) => api.visitor?.info?.(info));
 }
 
-/**
- * Identify a known visitor, so the chat opens against their history instead of
- * an anonymous session and lands on the right CRM contact.
- *
- * `id` must be stable per person and never reused — SalesIQ shows previous
- * conversations for that id, so a collision would show one visitor another's
- * chat history.
- */
-export function salesIqIdentify(visitor: {
-  id?: string;
-  name?: string;
-  email?: string;
-  phone?: string;
-}): void {
-  whenSalesIqReady((api) => {
-    // `id` first: it is what the remaining fields get attached to.
-    if (visitor.id) api.visitor?.id?.(visitor.id.slice(0, 100));
-    if (visitor.name) api.visitor?.name?.(visitor.name);
-    if (visitor.email) api.visitor?.email?.(visitor.email);
-    if (visitor.phone) api.visitor?.contactnumber?.(visitor.phone);
-  });
-}
-
 /** SalesIQ truncates silently past this, so clip rather than lose the line. */
 const CUSTOM_ACTION_MAX_LEN = 250;
 

@@ -21,7 +21,6 @@ Nothing is sent to Meta unless **all** of these hold: `FEATURE_ANALYTICS=1`, a v
 | Apply-as-coach form (spam filtered out)                | `SubmitApplication`         | ✅            | ✅            |
 | Newsletter signup                                      | `NewsletterSignup` (custom) | ✅            | ✅            |
 | Click on an email (`mailto:`) link                     | `Contact`                   | ✅            | —             |
-| Account sign-up (when auth is on)                      | `CompleteRegistration`      | ✅            | —             |
 
 Every event carries these parameters, usable in Custom Conversions:
 

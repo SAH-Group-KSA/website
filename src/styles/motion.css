@@ -151,7 +151,6 @@
 }
 
 .prose-link,
-.auth-footer a,
 .form-footer a:not(.button),
 .newsletter-status a {
   background-image: linear-gradient(currentColor, currentColor);
@@ -163,7 +162,6 @@
     background-size var(--duration-base) var(--ease);
 }
 .prose-link:hover,
-.auth-footer a:hover,
 .form-footer a:not(.button):hover,
 .newsletter-status a:hover {
   background-size: 100% 1.5px;
@@ -173,9 +171,6 @@
   display: block;
 }
 
-.auth-form input,
-.auth-form textarea,
-.auth-form select,
 .apply-form input,
 .apply-form textarea,
 .apply-form select,
@@ -188,9 +183,6 @@
 .interest-form input,
 .interest-form textarea,
 .interest-form select,
-.profile-form input,
-.profile-form textarea,
-.profile-form select,
 .ds-input,
 .ds-textarea,
 .ds-select {
@@ -201,9 +193,6 @@
     transform var(--duration-fast) var(--ease);
 }
 
-.auth-form input:focus,
-.auth-form textarea:focus,
-.auth-form select:focus,
 .apply-form input:focus,
 .apply-form textarea:focus,
 .apply-form select:focus,
@@ -216,9 +205,6 @@
 .interest-form input:focus,
 .interest-form textarea:focus,
 .interest-form select:focus,
-.profile-form input:focus,
-.profile-form textarea:focus,
-.profile-form select:focus,
 .ds-input:focus,
 .ds-textarea:focus,
 .ds-select:focus {
@@ -312,10 +298,6 @@
 }
 .page-hero-inner > *:nth-child(5) {
   animation-delay: 240ms;
-}
-
-.auth-card-enter {
-  animation: pageHeroRise var(--duration-reveal) var(--ease) both;
 }
 
 @keyframes pageHeroRise {
@@ -491,7 +473,6 @@
   }
 
   .page-hero-inner > *,
-  .auth-card-enter,
   [role="tabpanel"]:not([hidden]) {
     animation: none !important;
   }
@@ -504,9 +485,6 @@
     transition: none;
   }
 
-  .auth-form input:focus,
-  .auth-form textarea:focus,
-  .auth-form select:focus,
   .apply-form input:focus,
   .apply-form textarea:focus,
   .apply-form select:focus,
@@ -519,9 +497,6 @@
   .interest-form input:focus,
   .interest-form textarea:focus,
   .interest-form select:focus,
-  .profile-form input:focus,
-  .profile-form textarea:focus,
-  .profile-form select:focus,
   .ds-input:focus,
   .ds-textarea:focus,
   .ds-select:focus {

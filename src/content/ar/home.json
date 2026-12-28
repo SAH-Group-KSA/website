@@ -772,10 +772,6 @@
       "title": "تواصل",
       "links": [
         {
-          "label": "تسجيل الدخول",
-          "href": "/auth/login"
-        },
-        {
           "label": "احجز جلسة اكتشاف",
           "href": "/discovery"
         },

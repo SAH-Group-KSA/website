@@ -1,12 +1,6 @@
 "use client";
 
-import {
-  useEffect,
-  useRef,
-  type FormEvent,
-  type LabelHTMLAttributes,
-  type ReactNode,
-} from "react";
+import { useEffect, useRef, type LabelHTMLAttributes, type ReactNode } from "react";
 import { requiredLabel } from "@/lib/form-labels";
 import { cn } from "@/lib/utils";
 
@@ -70,26 +64,5 @@ export function FormError({ children, className }: FormErrorProps) {
     <p ref={ref} className={cn("form-error", className)} role="alert">
       {children}
     </p>
-  );
-}
-
-type FormShellProps = {
-  children: ReactNode;
-  className?: string;
-  onSubmit?: (event: FormEvent<HTMLFormElement>) => void;
-  noValidate?: boolean;
-};
-
-/** Thin form element that applies a domain form class via `className`. */
-export function FormShell({
-  children,
-  className,
-  onSubmit,
-  noValidate = true,
-}: FormShellProps) {
-  return (
-    <form className={cn(className)} onSubmit={onSubmit} noValidate={noValidate}>
-      {children}
-    </form>
   );
 }

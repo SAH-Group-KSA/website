@@ -63,14 +63,7 @@ export async function generateMetadata({
   };
 }
 
-/**
- * Locale layout — marketing chrome via SiteShell for all routes today.
- *
- * Future route-group split (no behavior change yet):
- * - `(marketing)/` → SiteShell (header/footer)
- * - `(auth)/` → minimal chrome
- * - `(app)/dashboard/` → DashboardShell only (no marketing header)
- */
+/** Locale layout — marketing chrome via SiteShell for all routes. */
 export default async function LocaleLayout({
   children,
   params,
@@ -113,10 +106,9 @@ export default async function LocaleLayout({
         <NextIntlClientProvider locale={locale} messages={messages}>
           <SiteShell key={locale}>{children}</SiteShell>
           {/*
-            Consent + tracking sit OUTSIDE SiteShell so they survive /auth and
-            /dashboard, where SiteShellClient swaps the whole marketing subtree
-            out — but INSIDE NextIntlClientProvider, because the banner's
-            LocaleLink needs the intl context.
+            Consent + tracking sit OUTSIDE SiteShell but INSIDE
+            NextIntlClientProvider, because the banner's LocaleLink needs the
+            intl context.
             Nothing here loads a script until consent is accepted.
           */}
           <CookieConsentBanner locale={locale} />

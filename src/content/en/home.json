@@ -772,10 +772,6 @@
       "title": "Connect",
       "links": [
         {
-          "label": "Sign In",
-          "href": "/auth/login"
-        },
-        {
           "label": "Book Discovery",
           "href": "/discovery"
         },

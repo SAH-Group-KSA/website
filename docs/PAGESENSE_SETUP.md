@@ -97,12 +97,11 @@ so expect low numbers — it is worth creating, but it is not a primary KPI yet.
 
 ### Events that exist in code but do not fire yet — do not create goals for these
 
-| Event                                                                     | Why it is dormant                                                                                               |
-| ------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `wizard_step`                                                             | Declared in `events.ts` but has **no call site**. The discovery form is a single form, not a multi-step wizard. |
-| `auth_sign_in` / `auth_sign_up` / `auth_reset_password` / `auth_sign_out` | Auth is behind `FEATURE_AUTH`, which is off.                                                                    |
-| `checkout_started`                                                        | Payments (Moyasar/Tamara) are stubbed.                                                                          |
-| `booking_confirmed`                                                       | Zoho Bookings is stubbed.                                                                                       |
+| Event               | Why it is dormant                                                                                               |
+| ------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `wizard_step`       | Declared in `events.ts` but has **no call site**. The discovery form is a single form, not a multi-step wizard. |
+| `checkout_started`  | Payments (Moyasar/Tamara) are stubbed.                                                                          |
+| `booking_confirmed` | Zoho Bookings is stubbed.                                                                                       |
 
 Creating goals for these produces permanently empty reports. Come back when the feature
 ships — the code already fires them, so the goal is all that will be needed.
@@ -237,10 +236,10 @@ site. Recordings burn plan quota fast and most home-page sessions teach you noth
 The site already tags recordings automatically, so you can filter straight to sessions that
 converted instead of scrubbing by hand. Available tags:
 
-`lead_submitted` · `newsletter_subscribed` · `auth_sign_up` · `checkout_started` ·
+`lead_submitted` · `newsletter_subscribed` · `checkout_started` ·
 `booking_confirmed`
 
-(The last three are dormant until those features ship.)
+(The last two are dormant until those features ship.)
 
 ---
 
@@ -346,10 +345,9 @@ or `NEXT_PUBLIC_ZOHO_PAGESENSE_SRC` is unset in the Vercel environment.
 
 `identifyUser` would tie PageSense sessions to a known account, so recordings and funnels
 could be traced to a specific person. Deliberately **not** wired up yet: the site does not
-identify users to any analytics provider today (PostHog `identify` is also unused), auth is
-behind `FEATURE_AUTH`, and all of `/dashboard` except `/profile` is hard-redirected. Worth
-doing when the authenticated area ships — `pageSenseIdentify()` in
-`src/adapters/zoho/pagesense.ts` is ready for it.
+identify users to any analytics provider today (PostHog `identify` is also unused) and has no
+sign-in of its own. `pageSenseIdentify()` in `src/adapters/zoho/pagesense.ts` is ready if that
+changes.
 
 ---
 

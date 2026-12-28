@@ -6,7 +6,7 @@ Guidance for Claude Code (and any other AI agent) working in this repository.
 
 SAH Group marketing/platform website — a bilingual (Arabic/English) hybrid multi-page site
 presenting SAH Group's sub-brands/entities (programs, group coaching, community) with lead
-capture, planned authenticated dashboard, and planned bookings/payments. The site is mid-migration
+capture, and planned bookings/payments. Sign-in and user accounts live on the LMS, not here. The site is mid-migration
 from a static-content prototype toward a fully CMS- and backend-integrated platform. Most backend
 integrations are scaffolded behind feature flags but not yet live in production — treat this as a
 **static-content marketing site today**, not a fully wired platform, unless a specific flag/env var
@@ -18,7 +18,6 @@ says otherwise.
 - **Styling**: Tailwind CSS 3, CSS custom properties as the source of truth for design tokens
 - **i18n**: `next-intl` v4 (Arabic default, English secondary)
 - **CMS**: Sanity v6 (`next-sanity`, embedded Studio at `/studio`)
-- **Backend/Auth**: Supabase (Postgres + Auth, `@supabase/ssr`)
 - **CRM/Lead capture/Newsletter/Bookings/Chat**: Zoho One (CRM, Campaigns, Bookings, SalesIQ, PageSense)
 - **Analytics/Ads tracking**: GA4, PostHog, Meta Pixel + Conversions API, LinkedIn Insight Tag — vendor scripts load only after the visitor accepts cookies; events go through `src/adapters/analytics/track.ts`
 - **Payments (planned)**: Moyasar (cards/mada/Apple Pay) + Tamara (BNPL) — **not Stripe**
@@ -31,14 +30,14 @@ says otherwise.
 
 - App Router with a single localized tree: all public pages live under `src/app/[locale]/**`.
 - There is **no `middleware.ts`** — Next.js 16 uses `src/proxy.ts` instead. This is where locale
-  routing side effects, dashboard "not ready" redirects, and Supabase auth guarding happen.
+  routing side effects happen.
 - Content resolution is centralized in `src/content/index.ts`. Pages call functions like
   `getContent`, `getPageSeo`, `getProgramById` — these functions
   internally branch on the `FEATURE_CMS` flag to either read static JSON/TS records
   (`src/content/{ar,en}/**`, `src/content/catalog/**`) or fetch from Sanity
   (`src/lib/sanity.ts` GROQ queries + `src/content/mappers/**`). **Do not fetch Sanity or static
   content directly from a page/component — always go through `src/content/index.ts`.**
-- Adapters (`src/adapters/**`) wrap all external services (Supabase, Zoho, payments, video,
+- Adapters (`src/adapters/**`) wrap all external services (Zoho, payments, video,
   analytics) behind a shared `AdapterResult` discriminated union
   (`{ ok: true, ... } | { ok: false, code, message }`), and each adapter checks its own feature
   flag before doing real work.
@@ -48,19 +47,18 @@ says otherwise.
 
 | Path | Contents |
 |---|---|
-| `src/app/[locale]/**` | Localized public routes (home, `[company]` sub-brand pages, coaches/group, apply-as-coach, dashboard, auth, community, discovery, program, privacy-policy, terms-conditions, cookie-policy) |
-| `src/app/api/**` | Route handlers (Zoho lead routes, newsletter, auth onboard/profile, Sanity revalidate webhook) |
-| `src/app/auth/**`, `src/app/studio/**` | Non-localized routes: Supabase auth callback, embedded Sanity Studio |
+| `src/app/[locale]/**` | Localized public routes (home, `[company]` sub-brand pages, coaches/group, apply-as-coach, community, discovery, program, privacy-policy, terms-conditions, cookie-policy) |
+| `src/app/api/**` | Route handlers (Zoho lead routes, newsletter, Sanity revalidate webhook) |
+| `src/app/studio/**` | Non-localized route: embedded Sanity Studio |
 | `src/content/**` | Static bilingual content, catalog records, Sanity→domain mappers, SEO content — the single content-resolution layer |
 | `src/sanity/**` | Sanity schemas, Studio config, i18n plugin wiring |
-| `src/adapters/**` | External service wrappers (`supabase/`, `zoho/`, `payments/`, `video/`, `analytics/`, `meta/`) |
+| `src/adapters/**` | External service wrappers (`zoho/`, `payments/`, `video/`, `analytics/`, `meta/`) |
 | `src/domain/**` | Types-only domain models (lead, money) |
-| `src/lib/**` | Cross-cutting utilities: `features.ts`, `seo.ts`, `sanity.ts`, `supabase*.ts`, `zoho.ts`, `onboard-user.ts`, `dashboard-availability.ts`, `email.ts`, `attribution.ts`/`tracking-context.ts` (lead-source attribution), `consent.ts`/`use-consent.ts` (cookie consent), `coach-application.ts` |
-| `src/components/**` | UI, grouped by domain (`ui/`, `sections/`, `layout/`, `entities/`, `interactions/`, `journey/`, `method/`, `programs/`, `forms/`, `auth/`, `coaches/` (group-coaching and coach-application forms only), `dashboard/`, `discovery/`, `community/`, `company/`, `seo/`, `analytics/` (tracker scripts), `consent/` (cookie banner)) |
+| `src/lib/**` | Cross-cutting utilities: `features.ts`, `seo.ts`, `sanity.ts`, `zoho.ts`, `email.ts`, `attribution.ts`/`tracking-context.ts` (lead-source attribution), `consent.ts`/`use-consent.ts` (cookie consent), `coach-application.ts` |
+| `src/components/**` | UI, grouped by domain (`ui/`, `sections/`, `layout/`, `entities/`, `interactions/`, `journey/`, `method/`, `programs/`, `forms/`, `coaches/` (group-coaching and coach-application forms only), `discovery/`, `community/`, `company/`, `seo/`, `analytics/` (tracker scripts), `consent/` (cookie banner)) |
 | `src/i18n/**` | `next-intl` routing config and request config |
 | `src/styles/**` | Design tokens and prototype-parity CSS, loaded in a fixed order (see Styling Conventions) |
 | `messages/{ar,en}.json` | `next-intl` UI copy — **separate from** `src/content/{ar,en}/**`, which holds page/marketing content and SEO. Keep both in sync manually when adding user-facing strings; there is no automated check for drift. |
-| `supabase/migrations/**` | Postgres schema (currently only `profiles`) |
 | `scripts/**` | One-off Sanity seed/migration/sync scripts (`tsx`-run) |
 | `docs/**`, root `*.md` | Current docs only: `README.md`, `DESIGN_SYSTEM.md`, `COLOR_PALETTE.md`, `docs/theming.md`, `docs/SANITY_STUDIO_GUIDE.md`, `docs/META_SETUP.md`, `docs/PAGESENSE_SETUP.md`. The old planning/architecture docs (UI architecture guide, implementation status, scope of work, Zoho-first plan, technical map) were deleted on 2026-12-14 as stale — don't recreate them; they remain in git history. |
 
@@ -76,8 +74,7 @@ says otherwise.
   plus the rewrites/redirects above. Any new top-level route must go under `src/app/[locale]/**`
   to stay in this scheme — a route added directly under `src/app/` (outside `[locale]`) will not
   get locale handling and may collide with the locale-matching logic.
-- `/studio`, `/dashboard/**`, `/auth/**` are excluded from the sitemap and disallowed in
-  `robots.ts`.
+- `/studio` is excluded from the sitemap and disallowed in `robots.ts`.
 
 ## English / Arabic Localization
 
@@ -130,50 +127,17 @@ says otherwise.
   dataset) — never run it against `production` without explicit confirmation from me, and it must
   never be wired into CI or any automated pipeline.
 
-## Supabase Usage
+## Authentication
 
-- Three client factories, each scoped to its context — use the matching one, don't mix them:
-  - `src/lib/supabase.ts` — browser client (anon key)
-  - `src/lib/supabase-server.ts` (`"server-only"`) — server client for Server Components/route
-    handlers (user-scoped, cookie-based), plus `createSupabaseAdminClient()` (service-role key,
-    no session) for privileged writes only
-  - `src/lib/supabase-middleware.ts` — client for `src/proxy.ts`
-- Schema: only one table exists today, `profiles` (`supabase/migrations/001_profiles.sql`), RLS
-  enabled with self-read/self-update policies only. There are **no `bookings`/`courses`/`orders`
-  tables** — those domains are currently Zoho-backed, not modeled in Postgres. Do not assume a
-  table exists; check `supabase/migrations/**` first.
-- All Supabase reads/writes are gated by `FEATURE_AUTH`; when the flag is off, auth adapter calls
-  short-circuit to `not_configured`.
-
-## Authentication Flow
-
-1. **Sign up / log in** (`src/components/auth/**`) call `signUp`/`signIn` in
-   `src/adapters/supabase/auth.ts`. Sign-up sets `emailRedirectTo` to
-   `/auth/callback?next=...` and stores `full_name`/`locale` in user metadata.
-2. **Server callback** (`src/app/auth/callback/route.ts`) exchanges a PKCE `code` or OTP
-   `token_hash`. If neither is present (hash-fragment tokens, unreadable server-side), it redirects
-   to `/auth/callback/complete` for client-side completion.
-3. **Client callback** (`src/app/auth/callback/complete/page.tsx`) finishes the exchange from URL
-   hash params and also triggers onboarding.
-4. **Onboarding** (`src/lib/onboard-user.ts`) upserts the `profiles` row via the admin client and
-   creates a Zoho CRM contact if Zoho is configured — idempotent, safe to call more than once.
-5. **Profile updates** (`POST /api/auth/profile`) validate with Zod, explicitly block email
-   changes (email is owned by `auth.users`), update Supabase user metadata + `profiles`, then sync
-   to Zoho CRM.
-6. **Route guarding** happens in `src/proxy.ts`: unauthenticated users are redirected away from
-   `/dashboard/**` (only when `FEATURE_AUTH=1`); logged-in users are redirected away from
-   guest-only auth pages.
-7. **Dashboard availability**: regardless of auth state, `src/lib/dashboard-availability.ts`
-   hard-redirects `/dashboard`, `/dashboard/courses`, and `/dashboard/bookings` back to the
-   homepage — only `/dashboard/profile` is considered "ready." Don't remove this gating without
-   confirming the underlying features are actually ready to ship.
+The website has no authentication, user accounts, database or dashboard. Sign-in lives on the LMS
+(`learn.sah.com.sa`). The old `/auth/**` and `/dashboard/**` URLs (both locales) redirect to the
+homepage (`next.config.ts`). Don't rebuild auth here without discussing it.
 
 ## External Integrations
 
 | Integration | Status | Notes |
 |---|---|---|
 | Sanity CMS | Scaffolded, flag-gated (`FEATURE_CMS`) | See Sanity Architecture above |
-| Supabase Auth | Most complete integration, flag-gated (`FEATURE_AUTH`) | PKCE + OTP + hash fallback |
 | Zoho CRM | Working, flag-gated (`FEATURE_ZOHO_FORMS`) | Powers all lead-capture routes (`contact`, `group`, `discovery`, `program`, `community`, and `coach` for apply-as-coach) via `src/app/api/zoho/_helpers.ts`. Despite the flag name, no actual "Zoho Forms" product is used — it posts straight to CRM. |
 | Zoho Campaigns | Working, flag-gated (`FEATURE_NEWSLETTER`) | Newsletter signup (`POST /api/newsletter`) |
 | Zoho Bookings | **Stubbed — not implemented** | `src/adapters/zoho/bookings.ts` returns `not_configured` unconditionally regardless of `FEATURE_BOOKINGS` |
@@ -191,13 +155,11 @@ Defined (without values) in `.env.example`. Do not print, log, or commit real va
 `.env.local`. Categories:
 
 - **Core**: `NEXT_PUBLIC_SITE_URL`
-- **Feature flags**: `FEATURE_CMS`, `FEATURE_AUTH`, `FEATURE_ZOHO_FORMS`, `FEATURE_NEWSLETTER`,
+- **Feature flags**: `FEATURE_CMS`, `FEATURE_ZOHO_FORMS`, `FEATURE_NEWSLETTER`,
   `FEATURE_BOOKINGS`, `FEATURE_CHECKOUT`, `FEATURE_VIDEO`, `FEATURE_SALESIQ`, `FEATURE_ANALYTICS`,
   `FEATURE_SEARCH`, `FEATURE_BLOG`, `FEATURE_STORE`
 - **Sanity**: `NEXT_PUBLIC_SANITY_PROJECT_ID`, `NEXT_PUBLIC_SANITY_DATASET`,
   `SANITY_API_READ_TOKEN`, `SANITY_API_WRITE_TOKEN`, `SANITY_REVALIDATE_SECRET`
-- **Supabase**: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`,
-  `SUPABASE_SERVICE_ROLE_KEY`
 - **Zoho One**: `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN`, `ZOHO_API_BASE`,
   `ZOHO_CAMPAIGNS_API_BASE`, `ZOHO_CAMPAIGNS_LIST_KEY`, `ZOHO_BOOKINGS_ORG_ID`,
   `NEXT_PUBLIC_ZOHO_SALESIQ_WIDGET`, `NEXT_PUBLIC_ZOHO_SALESIQ_DEPARTMENTS`,
@@ -221,7 +183,7 @@ values only) in the same change.
   places.**
 - Every adapter/API route function checks its flag first and returns a `not_configured`
   `AdapterResult` (or an HTTP 503) when the flag is off — this is genuine runtime gating for
-  working integrations (auth, Zoho CRM/Campaigns), but currently moot for payments/bookings since
+  working integrations (Zoho CRM/Campaigns), but currently moot for payments/bookings since
   there's no real implementation behind the flag yet (see External Integrations table).
 
 ## Component Conventions
@@ -269,7 +231,7 @@ values only) in the same change.
   not an oversight, even though a Sanity `pageSeo` schema and seed script exist for a future
   migration.
 - `src/app/sitemap.ts`, `src/app/robots.ts`, `src/app/manifest.ts` are the SEO surface files.
-  `robots.ts` disallows `/auth/`, `/dashboard/`, and `/studio`. Note `manifest.ts` is currently
+  `robots.ts` disallows `/studio`. Note `manifest.ts` is currently
   hardcoded to `lang: "ar"` / `dir: "rtl"` regardless of locale — a known gap, don't assume it's
   locale-aware when reasoning about it.
 - JSON-LD is rendered via `src/components/seo/JsonLd.tsx`, server-side only.
@@ -316,12 +278,10 @@ values only) in the same change.
   provider without explicit approval.
 - Bookings and payments are currently non-functional by design (stubbed) — don't "fix" them by
   wiring in a real implementation without discussing scope.
-- `profiles.id` is the only writable link between Supabase Auth and app data; email changes must
-  go through Supabase Auth, never be written directly to `profiles`.
 
 ## Things That Must NOT Be Changed Without Asking Me First
 
-- Any booking-adjacent code, the `/dashboard/courses` and `/dashboard/bookings` pages, and the
+- Any booking-adjacent code and the
   payment/booking stubs — still unresolved after coaches/courses were removed from the site
   (see Important Business Rules). Don't refactor, "fix," or extend them without checking in first.
 - Anything the deleted planning docs used to prescribe (UI architecture guide, implementation

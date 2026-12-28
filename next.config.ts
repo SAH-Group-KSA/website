@@ -8,7 +8,6 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
   env: {
-    FEATURE_AUTH: process.env.FEATURE_AUTH ?? "0",
     FEATURE_CMS: process.env.FEATURE_CMS ?? "0",
     FEATURE_ZOHO_FORMS: process.env.FEATURE_ZOHO_FORMS ?? "0",
     FEATURE_NEWSLETTER: process.env.FEATURE_NEWSLETTER ?? "0",
@@ -105,6 +104,28 @@ const nextConfig: NextConfig = {
         source: "/en/courses/:slug",
         destination: "/en/sah-human",
         permanent: true,
+      },
+      // Removed auth + dashboard pages (sign-in now lives on the LMS). Old
+      // bookmarks and email links land on the homepage.
+      {
+        source: "/auth/:path*",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/dashboard/:path*",
+        destination: "/",
+        permanent: false,
+      },
+      {
+        source: "/en/auth/:path*",
+        destination: "/en",
+        permanent: false,
+      },
+      {
+        source: "/en/dashboard/:path*",
+        destination: "/en",
+        permanent: false,
       },
       {
         source: "/en/studio",

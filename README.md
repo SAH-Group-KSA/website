@@ -9,7 +9,7 @@ architecture, conventions and the "don't change without asking" list.
 ## Stack
 
 Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS 3 · `next-intl` · Sanity (embedded
-Studio at `/studio`) · Supabase Auth · Zoho One (CRM, Campaigns, SalesIQ, PageSense) · Zod.
+Studio at `/studio`) · Zoho One (CRM, Campaigns, SalesIQ, PageSense) · Zod.
 Analytics: GA4, PostHog, Meta Pixel + Conversions API, LinkedIn.
 
 ## Commands
@@ -38,7 +38,7 @@ to off).
 | SAH Impact — sustainable impact & CSR             | `/sah-impact`  | `impact`  |
 
 Other routes: `/discovery`, `/program/[id]`, `/coaches/group`, `/apply-as-coach`,
-`/community/apply`, `/auth/*`, `/dashboard/profile`, legal pages (`/privacy-policy`,
+`/community/apply`, legal pages (`/privacy-policy`,
 `/terms-conditions`, `/cookie-policy`). The site does not sell coaches or courses; `/coaches`
 and `/courses` redirect to SAH Human.
 

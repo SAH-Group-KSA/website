@@ -118,7 +118,6 @@ const config: Config = {
       maxWidth: {
         container: "var(--container-max)",
         "section-heading": "var(--section-heading-max)",
-        auth: "var(--auth-card-max)",
         modal: "var(--modal-max)",
         "content-md": "var(--content-max-md)",
         "content-lg": "var(--content-max-lg)",
@@ -128,7 +127,6 @@ const config: Config = {
       },
       width: {
         container: "var(--container)",
-        "dashboard-nav": "var(--dashboard-nav-width)",
       },
       /**
        * Brand 4px scale replaces default rem steps so `p-4` / `gap-3`

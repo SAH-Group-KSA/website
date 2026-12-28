@@ -26,11 +26,6 @@ export const env = {
   sanityApiWriteToken: () => read("SANITY_API_WRITE_TOKEN"),
   sanityRevalidateSecret: () => read("SANITY_REVALIDATE_SECRET"),
 
-  // Supabase (Phase 0 §2.3) — URL + anon are public; service_role is server-only
-  supabaseUrl: () => clean(process.env.NEXT_PUBLIC_SUPABASE_URL),
-  supabaseAnonKey: () => clean(process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY),
-  supabaseServiceRoleKey: () => read("SUPABASE_SERVICE_ROLE_KEY"),
-
   // Zoho One (Phase 2 — CRM OAuth; server-only)
   zohoClientId: () => read("ZOHO_CLIENT_ID"),
   zohoClientSecret: () => read("ZOHO_CLIENT_SECRET"),

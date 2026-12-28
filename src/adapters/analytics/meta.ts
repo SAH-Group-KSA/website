@@ -22,7 +22,6 @@ export const META_EVENTS: Partial<Record<AnalyticsEvent, MetaEventSpec>> = {
   // one would teach lead campaigns to find newsletter readers. Still usable for
   // audiences and Custom Conversions in Events Manager.
   newsletter_subscribed: { name: "NewsletterSignup", custom: true },
-  auth_sign_up: { name: "CompleteRegistration", custom: false },
   // Email-link clicks. `Contact` is exactly Meta's meaning for this; it is
   // harmless now that real form leads are `Lead` rather than `Contact`.
   cta_click: { name: "Contact", custom: false },
@@ -49,7 +48,7 @@ function str(value: unknown): string | undefined {
  *
  * Deliberately an allowlist per event rather than forwarding the property bag:
  * Meta restricts what some business categories may send, and the bag can carry
- * things Meta has no use for (e.g. `emailDomain` on auth events).
+ * things Meta has no use for (free-form fields such as `href`).
  */
 export function metaCustomData(
   event: AnalyticsEvent,

@@ -70,11 +70,9 @@
   padding: var(--card-pad-sm) var(--card-pad-sm) 0;
 }
 
-.stat-card,
 .review-item,
 .enrolled-course-row,
 .booking-row,
-.profile-avatar-row,
 .group-program-option {
   padding: var(--space-4);
 }
@@ -90,11 +88,6 @@
   padding: var(--card-pad-sm);
 }
 
-/* Shell / auth / apply cards */
-.auth-card {
-  padding: var(--card-pad-lg) var(--space-8);
-}
-
 .apply-card,
 .group-interest-card {
   padding: var(--space-8) var(--card-pad-lg);
@@ -106,10 +99,6 @@
 
 .partners-block {
   padding: var(--space-8);
-}
-
-.empty-dashboard {
-  padding: var(--space-10) var(--space-6);
 }
 
 /* ═══════════════════════════════════════════════════════════
@@ -129,14 +118,9 @@
    4. FORMS — consistent field stack + input padding
    ═══════════════════════════════════════════════════════════ */
 
-.auth-form,
 .apply-form,
 .newsletter-form {
   display: grid;
-  gap: var(--form-gap);
-}
-
-.profile-form {
   gap: var(--form-gap);
 }
 
@@ -145,13 +129,9 @@
   gap: var(--form-gap-sm);
 }
 
-.auth-form input,
 .apply-form input,
 .apply-form select,
 .apply-form textarea,
-.profile-form input,
-.profile-form select,
-.profile-form textarea,
 .ds-input,
 .ds-textarea,
 .ds-select {
@@ -180,25 +160,6 @@
   padding-top: var(--space-stack);
 }
 
-.auth-footer {
-  margin-top: var(--space-5);
-}
-
-.auth-subtitle,
-.auth-logo {
-  margin-bottom: var(--space-7);
-}
-
-.auth-notice {
-  margin: 0 0 var(--space-stack-lg);
-  padding: var(--space-3) var(--space-4);
-}
-
-.auth-error {
-  margin: 0 0 var(--space-3);
-  padding: var(--space-3) var(--space-4);
-}
-
 /* ═══════════════════════════════════════════════════════════
    5. GRIDS — standardized gaps + section-content top margin
    ═══════════════════════════════════════════════════════════ */
@@ -218,8 +179,7 @@
 }
 
 .question-cluster,
-.program-grid,
-.dashboard-stats {
+.program-grid {
   gap: var(--grid-gap);
 }
 
@@ -294,36 +254,6 @@
   padding: calc(var(--header-height) + var(--space-10)) 0 var(--space-11); /* was +56 / 64 */
 }
 
-.auth-page {
-  padding: calc(var(--header-height) + var(--space-9)) var(--space-5) var(--space-11);
-}
-
-.minimal-chrome .auth-page {
-  padding-top: var(--space-9);
-}
-
-.dashboard-nav {
-  padding: var(--space-6) var(--space-4) var(--space-4);
-}
-
-.dashboard-content {
-  padding: clamp(var(--space-6), 3.5vw, var(--space-10))
-    clamp(var(--space-5), 3vw, var(--space-9)) var(--space-11);
-}
-
-.dashboard-welcome,
-.dashboard-stats {
-  margin-bottom: var(--space-6);
-}
-
-.dashboard-section {
-  margin-bottom: var(--space-5);
-}
-
-.dashboard-section h3 {
-  margin: 0 0 var(--space-stack-lg);
-}
-
 .danger-zone {
   margin-top: 0;
 }
@@ -346,14 +276,6 @@
   .partners-block,
   .contact-form {
     padding: var(--card-pad-sm);
-  }
-
-  .dashboard-content {
-    padding: var(--space-6) var(--space-4);
-  }
-
-  .auth-card {
-    padding: var(--space-7) var(--space-5);
   }
 
   .apply-card,
@@ -421,14 +343,8 @@
   margin-top: var(--space-5);
 }
 
-.auth-form .button[type="submit"],
-.apply-form .button[type="submit"],
-.profile-form .button[type="submit"] {
+.apply-form .button[type="submit"] {
   margin-top: var(--space-2);
-}
-
-.profile-form textarea {
-  min-height: 100px;
 }
 
 .is-disabled-block {

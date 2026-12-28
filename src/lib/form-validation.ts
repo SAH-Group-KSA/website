@@ -21,16 +21,6 @@ export function getNameError(name: string, isAr: boolean): string | null {
   });
 }
 
-export function getPasswordRequiredError(
-  password: string,
-  isAr: boolean,
-): string | null {
-  if (!password) {
-    return isAr ? "كلمة المرور مطلوبة." : "Password is required.";
-  }
-  return null;
-}
-
 export function getCommunityRequiredError(
   communityId: string,
   isAr: boolean,

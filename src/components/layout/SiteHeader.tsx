@@ -7,7 +7,6 @@ import type { MegaNavContent, MegaNavEntity, NavItem } from "@/content/types";
 import type { Locale } from "@/types/locale";
 import { cn } from "@/lib/utils";
 import { LanguageSwitcher } from "@/components/layout/LanguageSwitcher";
-import { HeaderUserMenu } from "@/components/layout/HeaderUserMenu";
 import { useScrollUI } from "@/hooks/useScrollUI";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { AppImage } from "@/components/ui/AppImage";
@@ -27,7 +26,6 @@ import {
   type CompanyEntityId,
 } from "@/lib/companies";
 import { localePath } from "@/types/locale";
-import { signOut } from "@/adapters/supabase/auth";
 
 const ENTITY_HASH_RE = /^#entity-(.+)$/;
 
@@ -55,20 +53,10 @@ export type SiteHeaderProps = {
   ui: {
     backToHome: string;
     primaryNav: string;
-    signIn: string;
-    signOut: string;
-    dashboard: string;
-    myProfile: string;
-    editProfile: string;
     menuOpen: string;
     menuClose: string;
     mobileNav: string;
   };
-  isAuthenticated: boolean;
-  user?: {
-    displayName: string;
-    email: string;
-  } | null;
 };
 
 /**
@@ -486,8 +474,6 @@ export function SiteHeader({
   megaNav,
   megaEntities,
   ui,
-  isAuthenticated,
-  user,
 }: SiteHeaderProps) {
   const locale = useLocale() as Locale;
   const pathname = usePathname();
@@ -593,12 +579,6 @@ export function SiteHeader({
   }, []);
 
   const isMenuVisible = menuOpen || menuClosing;
-  const handleSignOut = async () => {
-    const result = await signOut();
-    if (result.ok) {
-      window.location.assign(locale === "en" ? "/en" : "/");
-    }
-  };
 
   return (
     <>
@@ -634,28 +614,6 @@ export function SiteHeader({
               inverted={!scrolled}
               className="lang-switch lang-switch-desktop"
             />
-            {isAuthenticated ? (
-              <HeaderUserMenu
-                displayName={user?.displayName ?? ""}
-                email={user?.email ?? ""}
-                dashboardLabel={
-                  ui.editProfile || ui.myProfile || ui.dashboard
-                }
-                signOutLabel={ui.signOut}
-                inverted={!scrolled}
-                onSignOut={() => void handleSignOut()}
-              />
-            ) : (
-              <LocaleLink
-                href="/auth/login"
-                className={cn(
-                  "lang-switch-btn header-signin-link",
-                  scrolled ? "is-ink" : "is-inverted",
-                )}
-              >
-                {ui.signIn}
-              </LocaleLink>
-            )}
             <span className="header-actions-sep" aria-hidden="true" />
             <Button
               type="button"
@@ -803,27 +761,6 @@ export function SiteHeader({
           {/* Footer row */}
           <div className="mobile-menu-footer">
             <LanguageSwitcher inverted className="mobile-menu-lang" />
-            {isAuthenticated ? (
-              <HeaderUserMenu
-                displayName={user?.displayName ?? ""}
-                email={user?.email ?? ""}
-                dashboardLabel={
-                  ui.editProfile || ui.myProfile || ui.dashboard
-                }
-                signOutLabel={ui.signOut}
-                variant="mobile"
-                onSignOut={() => void handleSignOut()}
-                onNavigate={closeMenu}
-              />
-            ) : (
-              <LocaleLink
-                href="/auth/login"
-                className="mobile-menu-signin"
-                onClick={closeMenu}
-              >
-                {ui.signIn}
-              </LocaleLink>
-            )}
             <Button
               href={path === "/" ? "#contact" : resolveNavHref("#contact", locale)}
               variant="primary"

@@ -21,10 +21,6 @@ const GA4_EVENT_NAMES: Record<AnalyticsEvent, string> = {
   lead_submitted: "generate_lead",
   coach_application_submitted: "coach_application_submitted",
   newsletter_subscribed: "sign_up",
-  auth_sign_in: "login",
-  auth_sign_up: "sign_up",
-  auth_reset_password: "password_reset",
-  auth_sign_out: "logout",
   checkout_started: "begin_checkout",
   booking_confirmed: "purchase",
   wizard_step: "wizard_step",
@@ -44,7 +40,6 @@ const PAGESENSE_RECORDING_TAGS: ReadonlySet<AnalyticsEvent> = new Set([
   "lead_submitted",
   "coach_application_submitted",
   "newsletter_subscribed",
-  "auth_sign_up",
   "checkout_started",
   "booking_confirmed",
   // Worth replaying for a different reason than the others: the recording shows
@@ -66,8 +61,6 @@ const SALESIQ_ACTIONS: Partial<Record<AnalyticsEvent, string>> = {
   lead_submitted: "Submitted a lead form",
   coach_application_submitted: "Submitted a coach application",
   newsletter_subscribed: "Subscribed to the newsletter",
-  auth_sign_up: "Created an account",
-  auth_sign_in: "Signed in",
   checkout_started: "Started checkout",
   booking_confirmed: "Confirmed a booking",
 };

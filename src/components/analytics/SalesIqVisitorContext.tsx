@@ -5,14 +5,12 @@ import { useEffect, useRef } from "react";
 import { track } from "@/adapters/analytics/track";
 import {
   ensureSalesIqBridge,
-  salesIqIdentify,
   salesIqOnChatButtonClick,
   salesIqSetDepartments,
   salesIqSetInfo,
 } from "@/adapters/zoho/salesiq";
 import { getAttribution } from "@/lib/attribution";
 import { normalizeAppPath, resolveBrandTheme } from "@/lib/brand-themes";
-import { features } from "@/lib/features";
 import { localeDirections, type Locale } from "@/types/locale";
 
 /**
@@ -21,8 +19,8 @@ import { localeDirections, type Locale } from "@/types/locale";
  *
  * Zoho already tracks IP, geography and the URL sequence. What it cannot know
  * is which of six sub-brands a page belongs to, which language the visitor
- * chose, which campaign introduced them, and whether they are a signed-in
- * customer. Those four are the difference between a generic greeting and a
+ * chose, and which campaign
+ * introduced them. Those three are the difference between a generic greeting and a
  * routed, informed conversation — and they are exactly what proactive-chat
  * triggers and bot scripts key on in the SalesIQ console.
  *
@@ -95,44 +93,6 @@ export function SalesIqVisitorContext({
       track("chat_opened", { locale, brand: brandRef.current });
     });
   }, [locale]);
-
-  useEffect(() => {
-    if (!features.auth) return;
-
-    let cancelled = false;
-
-    // Dynamically imported so `@supabase/ssr` stays out of the initial bundle
-    // of every marketing page — the same reason PostHog is imported lazily in
-    // `AnalyticsScripts`. `getSession()` reads the stored token; it does not
-    // hit the network unless that token needs refreshing.
-    void (async () => {
-      try {
-        const { createSupabaseBrowserClient } = await import("@/lib/supabase");
-        const { data } = await createSupabaseBrowserClient().auth.getSession();
-        const user = data.session?.user;
-        if (cancelled || !user) return;
-
-        const fullName = user.user_metadata?.full_name;
-
-        salesIqIdentify({
-          // The Supabase user id, not the email: it is stable across an email
-          // change, and SalesIQ shows previous conversations for whatever id is
-          // passed — a reused or guessable id would expose them to the wrong
-          // person.
-          id: user.id,
-          email: user.email,
-          name: typeof fullName === "string" ? fullName : undefined,
-        });
-      } catch {
-        // Not signed in, Supabase not configured, or storage blocked. Chat
-        // still works, just anonymously.
-      }
-    })();
-
-    return () => {
-      cancelled = true;
-    };
-  }, []);
 
   return null;
 }

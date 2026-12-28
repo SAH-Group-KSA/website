@@ -13,8 +13,6 @@ function flag(value: string | undefined, fallback = false): boolean {
 export const features = {
   /** Swap static content facades to the future CMS. */
   cms: flag(process.env.FEATURE_CMS),
-  /** Supabase Auth + dashboard guard. */
-  auth: flag(process.env.FEATURE_AUTH),
   /** Zoho CRM lead posts — gated in `/api/zoho/*` (server). Client adapters always fetch. */
   zohoForms: flag(process.env.FEATURE_ZOHO_FORMS),
   /** Zoho Campaigns newsletter. */

@@ -202,7 +202,6 @@ html[dir="ltr"] .text-link:hover span {
 
 /* Inline content links (not buttons / nav) */
 .prose-link,
-.auth-footer a,
 .form-footer a:not(.button),
 .newsletter-status a {
   font-family: var(--font-sans);
@@ -213,7 +212,6 @@ html[dir="ltr"] .text-link:hover span {
   cursor: pointer;
 }
 
-.auth-footer a:hover,
 .form-footer a:not(.button):hover {
   color: var(--gold);
 }
@@ -221,9 +219,7 @@ html[dir="ltr"] .text-link:hover span {
 /* ── Form labels — one size ─────────────────────────────────── */
 
 .contact-form label,
-.auth-form label,
 .apply-form label,
-.profile-form label,
 .dreq-label,
 .ds-label {
   font-family: var(--font-sans);
@@ -331,9 +327,7 @@ h4 {
 }
 
 /* Ensure section heading classes cannot drift from the system */
-.page-hero h1,
-.auth-title,
-h1.auth-title {
+.page-hero h1 {
   font-size: var(--fs-h1) !important;
 }
 

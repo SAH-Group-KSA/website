@@ -10,10 +10,6 @@ export type AnalyticsEventMap = {
    */
   coach_application_submitted: { locale: string };
   newsletter_subscribed: { locale: string; source?: string };
-  auth_sign_in: { emailDomain?: string };
-  auth_sign_up: { emailDomain?: string };
-  auth_reset_password: { emailDomain?: string };
-  auth_sign_out: Record<string, never>;
   checkout_started: {
     provider: string;
     kind: string;

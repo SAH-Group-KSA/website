@@ -19,7 +19,8 @@ says otherwise.
 - **i18n**: `next-intl` v4 (Arabic default, English secondary)
 - **CMS**: Sanity v6 (`next-sanity`, embedded Studio at `/studio`)
 - **Backend/Auth**: Supabase (Postgres + Auth, `@supabase/ssr`)
-- **CRM/Lead capture/Newsletter/Bookings/Chat**: Zoho One (CRM, Campaigns, Bookings, SalesIQ)
+- **CRM/Lead capture/Newsletter/Bookings/Chat**: Zoho One (CRM, Campaigns, Bookings, SalesIQ, PageSense)
+- **Analytics/Ads tracking**: GA4, PostHog, Meta Pixel + Conversions API, LinkedIn Insight Tag — vendor scripts load only after the visitor accepts cookies; events go through `src/adapters/analytics/track.ts`
 - **Payments (planned)**: Moyasar (cards/mada/Apple Pay) + Tamara (BNPL) — **not Stripe**
 - **Video (planned)**: Mux, via `sanity-plugin-mux-input`
 - **Validation**: Zod
@@ -47,21 +48,21 @@ says otherwise.
 
 | Path | Contents |
 |---|---|
-| `src/app/[locale]/**` | Localized public routes (home, coaches/group, apply-as-coach, company, dashboard, auth, community, discovery, program) |
+| `src/app/[locale]/**` | Localized public routes (home, `[company]` sub-brand pages, coaches/group, apply-as-coach, dashboard, auth, community, discovery, program, privacy-policy, terms-conditions, cookie-policy) |
 | `src/app/api/**` | Route handlers (Zoho lead routes, newsletter, auth onboard/profile, Sanity revalidate webhook) |
 | `src/app/auth/**`, `src/app/studio/**` | Non-localized routes: Supabase auth callback, embedded Sanity Studio |
 | `src/content/**` | Static bilingual content, catalog records, Sanity→domain mappers, SEO content — the single content-resolution layer |
 | `src/sanity/**` | Sanity schemas, Studio config, i18n plugin wiring |
-| `src/adapters/**` | External service wrappers (`supabase/`, `zoho/`, `payments/`, `video/`, `analytics/`) |
+| `src/adapters/**` | External service wrappers (`supabase/`, `zoho/`, `payments/`, `video/`, `analytics/`, `meta/`) |
 | `src/domain/**` | Types-only domain models (lead, money) |
-| `src/lib/**` | Cross-cutting utilities: `features.ts`, `seo.ts`, `sanity.ts`, `supabase*.ts`, `zoho.ts`, `onboard-user.ts`, `dashboard-availability.ts`, `email.ts` |
-| `src/components/**` | UI, grouped by domain (`ui/`, `sections/`, `layout/`, `entities/`, `interactions/`, `journey/`, `method/`, `programs/`, `forms/`, `auth/`, `coaches/` (group-coaching and coach-application forms only), `dashboard/`, `discovery/`, `community/`, `company/`, `seo/`) |
+| `src/lib/**` | Cross-cutting utilities: `features.ts`, `seo.ts`, `sanity.ts`, `supabase*.ts`, `zoho.ts`, `onboard-user.ts`, `dashboard-availability.ts`, `email.ts`, `attribution.ts`/`tracking-context.ts` (lead-source attribution), `consent.ts`/`use-consent.ts` (cookie consent), `coach-application.ts` |
+| `src/components/**` | UI, grouped by domain (`ui/`, `sections/`, `layout/`, `entities/`, `interactions/`, `journey/`, `method/`, `programs/`, `forms/`, `auth/`, `coaches/` (group-coaching and coach-application forms only), `dashboard/`, `discovery/`, `community/`, `company/`, `seo/`, `analytics/` (tracker scripts), `consent/` (cookie banner)) |
 | `src/i18n/**` | `next-intl` routing config and request config |
 | `src/styles/**` | Design tokens and prototype-parity CSS, loaded in a fixed order (see Styling Conventions) |
 | `messages/{ar,en}.json` | `next-intl` UI copy — **separate from** `src/content/{ar,en}/**`, which holds page/marketing content and SEO. Keep both in sync manually when adding user-facing strings; there is no automated check for drift. |
 | `supabase/migrations/**` | Postgres schema (currently only `profiles`) |
 | `scripts/**` | One-off Sanity seed/migration/sync scripts (`tsx`-run) |
-| `docs/**`, root `*.md` | Planning/architecture docs — **see caveat below, not all still authoritative** |
+| `docs/**`, root `*.md` | Current docs only: `README.md`, `DESIGN_SYSTEM.md`, `COLOR_PALETTE.md`, `docs/theming.md`, `docs/SANITY_STUDIO_GUIDE.md`, `docs/META_SETUP.md`, `docs/PAGESENSE_SETUP.md`. The old planning/architecture docs (UI architecture guide, implementation status, scope of work, Zoho-first plan, technical map) were deleted on 2026-12-14 as stale — don't recreate them; they remain in git history. |
 
 ## Routing Conventions
 
@@ -173,7 +174,7 @@ says otherwise.
 |---|---|---|
 | Sanity CMS | Scaffolded, flag-gated (`FEATURE_CMS`) | See Sanity Architecture above |
 | Supabase Auth | Most complete integration, flag-gated (`FEATURE_AUTH`) | PKCE + OTP + hash fallback |
-| Zoho CRM | Working, flag-gated (`FEATURE_ZOHO_FORMS`) | Powers all lead-capture routes (`contact`, `group`, `discovery`, `program`, `community`) via `src/app/api/zoho/_helpers.ts`. Despite the flag name, no actual "Zoho Forms" product is used — it posts straight to CRM. |
+| Zoho CRM | Working, flag-gated (`FEATURE_ZOHO_FORMS`) | Powers all lead-capture routes (`contact`, `group`, `discovery`, `program`, `community`, and `coach` for apply-as-coach) via `src/app/api/zoho/_helpers.ts`. Despite the flag name, no actual "Zoho Forms" product is used — it posts straight to CRM. |
 | Zoho Campaigns | Working, flag-gated (`FEATURE_NEWSLETTER`) | Newsletter signup (`POST /api/newsletter`) |
 | Zoho Bookings | **Stubbed — not implemented** | `src/adapters/zoho/bookings.ts` returns `not_configured` unconditionally regardless of `FEATURE_BOOKINGS` |
 | Zoho SalesIQ | Scaffolded, flag-gated (`FEATURE_SALESIQ`) | Chat widget |
@@ -199,12 +200,15 @@ Defined (without values) in `.env.example`. Do not print, log, or commit real va
   `SUPABASE_SERVICE_ROLE_KEY`
 - **Zoho One**: `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN`, `ZOHO_API_BASE`,
   `ZOHO_CAMPAIGNS_API_BASE`, `ZOHO_CAMPAIGNS_LIST_KEY`, `ZOHO_BOOKINGS_ORG_ID`,
-  `NEXT_PUBLIC_ZOHO_SALESIQ_WIDGET`
+  `NEXT_PUBLIC_ZOHO_SALESIQ_WIDGET`, `NEXT_PUBLIC_ZOHO_SALESIQ_DEPARTMENTS`,
+  `NEXT_PUBLIC_ZOHO_PAGESENSE_SRC`, `ZOHO_ATTRIBUTION_FIELDS`, `ZOHO_COACH_APPLICATIONS_MODULE`
 - **Payments**: `NEXT_PUBLIC_MOYASAR_PUBLISHABLE_KEY`, `MOYASAR_SECRET_KEY`,
   `MOYASAR_WEBHOOK_SECRET`, `TAMARA_API_TOKEN`, `TAMARA_NOTIFICATION_TOKEN`
 - **Video**: `VIDEO_PLATFORM`, `MUX_TOKEN_ID`, `MUX_TOKEN_SECRET`, `MUX_SIGNING_KEY_ID`,
   `MUX_SIGNING_PRIVATE_KEY`
-- **Analytics**: `NEXT_PUBLIC_GTM_ID`
+- **Analytics/Ads**: `NEXT_PUBLIC_GTM_ID`, `NEXT_PUBLIC_GA4_MEASUREMENT_ID`, `NEXT_PUBLIC_POSTHOG_KEY`,
+  `NEXT_PUBLIC_POSTHOG_HOST`, `NEXT_PUBLIC_META_PIXEL_ID`, `META_CAPI_ACCESS_TOKEN`,
+  `META_CAPI_TEST_EVENT_CODE`, `NEXT_PUBLIC_LINKEDIN_PARTNER_ID`
 
 Adding a new integration requires adding its env vars to `.env.example` (uncommented, placeholder
 values only) in the same change.
@@ -273,7 +277,7 @@ values only) in the same change.
 ## API Conventions
 
 - Route handlers live under `src/app/api/**`. The Zoho lead-capture routes
-  (`contact`, `group`, `discovery`, `program`, `community`) all share
+  (`contact`, `group`, `discovery`, `program`, `community`, `coach`) all share
   `src/app/api/zoho/_helpers.ts` for: feature-flag + configuration guarding
   (`guardZohoConfigured`), request body parsing, Zod validation, and result-to-HTTP-response
   mapping (`handleCrmResult`). **New Zoho-backed routes should follow this exact pattern** rather
@@ -320,10 +324,10 @@ values only) in the same change.
 - Any booking-adjacent code, the `/dashboard/courses` and `/dashboard/bookings` pages, and the
   payment/booking stubs — still unresolved after coaches/courses were removed from the site
   (see Important Business Rules). Don't refactor, "fix," or extend them without checking in first.
-- Anything documented in `UI_ARCHITECTURE_GUIDE.md` or `IMPLEMENTATION_STATUS.md` — these are no
-  longer fully authoritative; some documented approaches are known to need revision. Treat them as
-  historical context, not a spec, and confirm with me before implementing something "because the
-  guide says so."
+- Anything the deleted planning docs used to prescribe (UI architecture guide, implementation
+  status, Zoho-first plan/scope of work) — they were stale and removed; some of their approaches
+  are known to need revision. Confirm with me before implementing something "because the old
+  docs said so" (e.g. from git history).
 - `localeDetection: false` and the hand-rolled locale rewrite/redirect scheme in
   `next.config.ts` / `src/i18n/routing.ts` — these were deliberate choices, not oversights.
 - The `documentInternationalization` schema scope in `src/sanity/sanity.config.ts`.

@@ -17,8 +17,8 @@ import { useConsent } from "@/lib/use-consent";
  * new URL. Firing anything here would double-count it.
  *
  * Uses `usePathname` from `next/navigation`, NOT `@/i18n/routing` — the
- * next-intl version strips the locale prefix, which would make `/courses`
- * (Arabic) and `/en/courses` (English) indistinguishable in every report.
+ * next-intl version strips the locale prefix, which would make `/sah-human`
+ * (Arabic) and `/en/sah-human` (English) indistinguishable in every report.
  *
  * Deliberately does not use `useSearchParams`: it would force a Suspense
  * boundary and opt the whole statically-generated tree into client rendering.

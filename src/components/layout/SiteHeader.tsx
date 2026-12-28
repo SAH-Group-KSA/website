@@ -74,7 +74,7 @@ export type SiteHeaderProps = {
 /**
  * Hash anchors (#entities) resolve to the home page so they work from any route.
  * Entity deep-links (#entity-seera) resolve to company homepages.
- * Page routes (/coaches) stay as-is for LocaleLink.
+ * Page routes (/discovery) stay as-is for LocaleLink.
  */
 function resolveNavHref(href: string, locale: Locale): string {
   const companyHref = companyHrefFromHash(href, locale);
@@ -88,7 +88,7 @@ function isPageRoute(href: string): boolean {
   return href.startsWith("/") && !href.startsWith("/#");
 }
 
-/** Strip locale prefix so `/en/coaches` → `/coaches`. */
+/** Strip locale prefix so `/en/discovery` → `/discovery`. */
 function normalizePath(pathname: string, locale: Locale): string {
   if (locale === "en" && (pathname === "/en" || pathname.startsWith("/en/"))) {
     return pathname.slice(3) || "/";

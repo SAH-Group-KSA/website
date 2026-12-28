@@ -31,7 +31,7 @@ export type LeadAttribution = {
   clickId?: string;
   /** External referring site (own-domain referrers are ignored). */
   referrer?: string;
-  /** Path of the first page seen, e.g. `/coaches`. */
+  /** Path of the first page seen, e.g. `/sah-human`. */
   landingPage?: string;
   /** ISO date (no time) of first visit. */
   firstSeen?: string;

@@ -264,7 +264,7 @@ Tailwind: `rounded-sm`, `rounded`, `rounded-lg`, `rounded-pill`, `rounded-modal`
 |---|---|
 | Buttons | `--lift-button` (−2px) |
 | Challenge cards | `--lift-card-sm` (−3px) |
-| Interactive cards (entity, program, coach, course) | `--lift-card` (−6px) + accent border + `--shadow-sm` |
+| Interactive cards (entity, program) | `--lift-card` (−6px) + accent border + `--shadow-sm` |
 
 Opt-in helpers: `.ds-lift-button`, `.ds-lift-card`, `.ds-card-interactive`
 
@@ -361,29 +361,27 @@ Use `Badge` from `@/components/ui/Badge`:
 | `chip` | `.ds-chip` | Generic chip |
 | `filter` | `.filter-chip` | Live listing filters (`interactive`) |
 
-Domain-only classes (`.entity-card-tag`, `.program-level`, `.course-badge`, `.coach-specialty`) stay on their cards.
+Domain-only classes (`.entity-card-tag`, `.program-level`) stay on their cards.
 
 ---
 
 ## Reusable UI components
 
-Import from `@/components/ui` (or deep paths). Prefer composition; do not add UI libraries.
+Import from the component file (e.g. `@/components/ui/Button`) — there is no barrel `index.ts`. Prefer composition; do not add UI libraries.
 
 | Component | Role |
 |---|---|
 | `Button` | `.button` variants; **LocaleLink** for app paths, `<a>` for hash/external |
 | `TextLink` | `.text-link`; same locale rules as Button |
 | `Badge` | badge / tag / chip / filter |
-| `Card` | Generic surfaces (`ds-card`, `stat-card`, `auth-card`) |
-| `ListingCard` | Shared coach/course media+body+footer shell |
-| `FormField` / `FormShell` | Label + control + error; parent form class owns chrome |
+| `FormField` | Label + control + error; parent form class owns chrome |
 | `PageHero` | Inner-page `.page-hero` (not home hero) |
 | `Section` / `SectionHeading` / `Container` / `Grid` | Layout |
-| `Accordion` / `FaqAccordion` | Live FAQ accordion (`.faq-*`) |
-| `Eyebrow` / `Lead` | Typography helpers |
-| `Accordion` / `FaqAccordion` | Disclosure lists |
-| `Grid` / `ListingCard` / `Breadcrumbs` | Layout & listing primitives |
-| `LocaleLink` / `AppImage` / `Breadcrumbs` | Navigation / media |
+| `Accordion` | Disclosure lists / live FAQ accordion (`.faq-*`) |
+| `Eyebrow` / `Text` | Typography helpers |
+| `Breadcrumbs` | Navigation trail |
+| `LocaleLink` / `AppImage` | Locale-aware links / media |
+| `Skeleton` / `VisuallyHidden` | Loading placeholder / a11y helper |
 
 **Domain cards** (keep specialized): `EntityCard`, `ProgramCard`.  
 **Absent by design:** drawers, testimonials, pricing tables — no live UI yet.
@@ -397,7 +395,7 @@ Import from `@/components/ui` (or deep paths). Prefer composition; do not add UI
 | LG | 72px | `.ds-avatar-lg` |
 | XL | 120px | `.ds-avatar-xl` |
 
-Base: `.ds-avatar` (circle, deep gradient placeholder). Live: `.profile-avatar`, `.coach-avatar`, `.audience-icon`.
+Base: `.ds-avatar` (circle, deep gradient placeholder). Live: `.profile-avatar`, `.audience-icon`.
 
 ---
 

@@ -1,7 +1,7 @@
 import { defineField, defineType } from "sanity";
 import { bothOrNeitherLocaleMessage } from "./localeValidation";
 
-/** Field-level bilingual string — coaches / courses / catalog entities. */
+/** Field-level bilingual string — catalog entities. */
 export const localeString = defineType({
   name: "localeString",
   title: "Localized string",

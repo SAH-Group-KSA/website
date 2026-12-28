@@ -41,7 +41,7 @@ Group home: **no** `data-theme` attribute.
 | Brand | Theme id | Example routes |
 | --- | --- | --- |
 | SAH Group | *(none — `:root`)* | `/`, shared parent pages |
-| SAH Human | `human` | `/sah-human`, `/coaches`, `/courses` |
+| SAH Human | `human` | `/sah-human`, `/coaches/group` |
 | SEERA | `seera` | `/seera` |
 | SAH Nexus | `nexus` | `/sah-nexus` |
 | SAH Sponsor | `connect` | `/sah-sponsor` |

@@ -139,17 +139,15 @@ later.
 | `Home — EN`      | `https://sah.com.sa/en`           |
 | `Discovery — AR` | `https://sah.com.sa/discovery`    |
 | `Discovery — EN` | `https://sah.com.sa/en/discovery` |
-| `Coaches — AR`   | `https://sah.com.sa/coaches`      |
-| `Coaches — EN`   | `https://sah.com.sa/en/coaches`   |
+| `SAH Human — AR` | `https://sah.com.sa/sah-human`    |
+| `SAH Human — EN` | `https://sah.com.sa/en/sah-human` |
 
 **Add later if quota allows:**
 
 | Page            | Arabic             | English               |
 | --------------- | ------------------ | --------------------- |
-| Courses         | `/courses`         | `/en/courses`         |
 | Group coaching  | `/coaches/group`   | `/en/coaches/group`   |
 | Community apply | `/community/apply` | `/en/community/apply` |
-| SAH Human       | `/sah-human`       | `/en/sah-human`       |
 | Seera           | `/seera`           | `/en/seera`           |
 | SAH Nexus       | `/sah-nexus`       | `/en/sah-nexus`       |
 | SAH Sponsor     | `/sah-sponsor`     | `/en/sah-sponsor`     |
@@ -159,9 +157,8 @@ later.
 Do **not** create a wildcard heatmap on `https://sah.com.sa/*` — it will swallow every page
 into one unreadable map, and the six sub-brands have completely different layouts.
 
-The coach, course and program detail pages (`/coaches/<slug>`, `/courses/<slug>`,
-`/program/<id>`) are dynamic. Skip them for now: that area of the site is under
-reconsideration, and per-slug heatmaps would need recreating afterwards.
+The program detail pages (`/program/<id>`) are dynamic. Skip them: per-slug heatmaps would need
+recreating whenever programs change.
 
 ### Segmenting a heatmap
 

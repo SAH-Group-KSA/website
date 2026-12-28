@@ -111,16 +111,8 @@
   transform: scale(1.045);
 }
 
-.coach-photo img,
-.course-thumb img,
-.coach-avatar img,
 .about-media {
   transition: transform var(--duration-panel) var(--ease-spring);
-}
-
-.coach-card:hover .coach-photo img,
-.course-card:hover .course-thumb img {
-  transform: scale(1.05);
 }
 
 .about-split:hover .about-media {
@@ -391,8 +383,6 @@
   }
   .media-zoom:hover > img,
   .media-zoom:hover img,
-  .coach-card:hover .coach-photo img,
-  .course-card:hover .course-thumb img,
   .about-split:hover .about-media {
     transform: none;
   }
@@ -490,12 +480,7 @@
 
   .media-zoom > img,
   .media-zoom img,
-  .coach-photo img,
-  .course-thumb img,
-  .coach-avatar img,
   .about-media,
-  .coach-card:hover .coach-photo img,
-  .course-card:hover .course-thumb img,
   .about-split:hover .about-media {
     transform: none !important;
     transition: none;

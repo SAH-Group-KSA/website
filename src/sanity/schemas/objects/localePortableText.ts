@@ -38,7 +38,7 @@ const portableTextBlocks = [
   }),
 ];
 
-/** Field-level bilingual portable text (full bio, course description). */
+/** Field-level bilingual portable text (long-form descriptions). */
 export const localePortableText = defineType({
   name: "localePortableText",
   title: "Localized rich text",

@@ -1,7 +1,7 @@
 import { defineField, defineType } from "sanity";
 import { bothOrNeitherLocaleMessage } from "./localeValidation";
 
-/** Field-level bilingual plain text (e.g. coach card bio). */
+/** Field-level bilingual plain text (e.g. a short card description). */
 export const localeText = defineType({
   name: "localeText",
   title: "Localized text",

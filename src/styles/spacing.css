@@ -46,9 +46,7 @@
 .audience-card,
 .recommendation-main,
 .recommendation-side,
-.solution-card,
-.coach-profile-card,
-.coach-section-card {
+.solution-card {
   padding: var(--card-pad);
 }
 
@@ -72,16 +70,6 @@
   padding: var(--card-pad-sm) var(--card-pad-sm) 0;
 }
 
-.coach-body,
-.course-body {
-  padding: var(--card-pad-sm) var(--card-pad-sm) var(--space-4);
-}
-
-.coach-footer,
-.course-footer {
-  padding: var(--space-4) var(--card-pad-sm);
-}
-
 .stat-card,
 .review-item,
 .enrolled-course-row,
@@ -98,7 +86,6 @@
   padding: var(--card-pad-sm);
 }
 
-.coaches-toolbar,
 .danger-zone {
   padding: var(--card-pad-sm);
 }
@@ -237,9 +224,7 @@
 }
 
 .audience-options,
-.entity-grid,
-.coaches-grid,
-.courses-grid {
+.entity-grid {
   gap: var(--grid-gap-md);
 }
 
@@ -266,13 +251,8 @@
   gap: var(--layout-gap-md);
 }
 
-.partners-block,
-.coach-profile-layout {
+.partners-block {
   gap: var(--space-9);
-}
-
-.coaches-toolbar {
-  gap: var(--grid-gap) var(--grid-gap-lg);
 }
 
 .metrics-grid {
@@ -286,8 +266,7 @@
 .journey-shell,
 .principles,
 .partners-block,
-.founders-section,
-.coaches-toolbar {
+.founders-section {
   margin-top: var(--space-content);
 }
 
@@ -295,8 +274,6 @@
   margin-bottom: var(--space-content);
 }
 
-.coaches-grid,
-.courses-grid,
 .program-grid {
   margin-top: var(--space-7);
 }
@@ -394,18 +371,11 @@
 
 @media (max-width: 620px) {
   .entity-card,
-  .solution-card,
-  .coach-profile-card,
-  .coach-section-card {
+  .solution-card {
     padding: var(--card-pad-sm);
   }
 
   .community-card {
-    padding: var(--space-4);
-  }
-
-  .coach-body,
-  .course-body {
     padding: var(--space-4);
   }
 }
@@ -455,15 +425,6 @@
 .apply-form .button[type="submit"],
 .profile-form .button[type="submit"] {
   margin-top: var(--space-2);
-}
-
-/* Coach avatar emoji placeholder — avoid arbitrary TW / inline magic */
-.coach-avatar-placeholder {
-  display: grid;
-  place-items: center;
-  height: 100%;
-  color: color-mix(in srgb, var(--white) 30%, transparent);
-  font-size: clamp(2.8rem, 10vw, 5rem);
 }
 
 .profile-form textarea {

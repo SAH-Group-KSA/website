@@ -9,7 +9,7 @@ Use these values as the source of truth when theming pages. Parent (group) route
 | Brand | Route / scope | Theme id |
 | --- | --- | --- |
 | SAH Group | `/`, shared parent pages | `group` (default `:root`) |
-| SAH Human | `/sah-human`, `/coaches`, `/courses` | `human` |
+| SAH Human | `/sah-human`, `/coaches/group` | `human` |
 | SEERA | `/seera` | `seera` |
 | SAH Nexus | `/sah-nexus` | `nexus` |
 | SAH Sponsor | `/sah-sponsor` | `connect` |
@@ -71,7 +71,7 @@ Use these values as the source of truth when theming pages. Parent (group) route
 
 **Tagline:** Empowering people. Elevating potential.  
 **Character:** Warm, human-centered palette for trust, empowerment, and elevating potential.  
-**Scope:** `/sah-human` and Human product routes (`/coaches`, `/courses`).
+**Scope:** `/sah-human` and Human product routes (`/coaches/group`).
 
 | Role | Name | Hex | Usage |
 | --- | --- | --- | --- |

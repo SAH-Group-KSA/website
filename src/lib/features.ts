@@ -23,7 +23,7 @@ export const features = {
   bookings: flag(process.env.FEATURE_BOOKINGS),
   /** Moyasar + Tamara checkout. */
   checkout: flag(process.env.FEATURE_CHECKOUT),
-  /** Course player (Mux or Vimeo). */
+  /** Video playback (Mux). Not wired up yet. */
   video: flag(process.env.FEATURE_VIDEO),
   /** Zoho SalesIQ chat widget. */
   salesIq: flag(process.env.FEATURE_SALESIQ),

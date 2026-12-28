@@ -1,29 +1,15 @@
-# Public assets (from HTML prototypes)
+# Public assets
 
-All media here was extracted from the HTML prototypes in `prototypes/`.
-Nothing was redesigned. Existing files are never overwritten.
-
-## Layout
+Static files served from the site root. Nothing here is generated at build time.
 
 | Path | Contents |
 |------|----------|
-| `icons/` | Favicon and icon SVGs (exact prototype SVG) |
-| `logos/` | Partner + SAH Group logos (paths used by content) |
-| `images/backgrounds/` | Section background photos (`hero-media`, `journey-builder-bg`, `method-bg`, `measurement-bg`, `about-media`) |
+| `icons/` | Favicon |
+| `logos/` | SAH Group, sub-brand and partner logos (referenced from content JSON) |
+| `images/backgrounds/` | Section and per-brand hero backgrounds (referenced from CSS) |
 | `images/founders/` | Founder portraits |
-| `og/` | Open Graph share image |
-| `fonts/` | Empty — prototypes embed no `@font-face` files |
-| `videos/` | Hero decorative video (`hero-background.mp4`, ~2–3 MB compressed delivery) |
+| `og/` | Open Graph share image (`og-share.png`) |
+| `fonts/` | Thmanyah Sans / Serif Display / Serif Text (`otf` + `woff2`), loaded via `src/styles/fonts.css` |
 
-## Inventory
-
-See `asset-manifest.json` for historical SHA-256 hashes and extraction aliases.
-Live pages only reference the paths under Layout above (plus `/logos/*` from content JSON).
-
-## Re-extract
-
-```bash
-python3 scripts/extract-prototype-assets.py
-```
-
-The script never overwrites an existing file with different bytes. Same content is reused; different content gets a hashed sibling filename.
+Immutable cache headers for `/videos`, `/fonts`, `/images`, `/logos` and `/icons` are set in
+`next.config.ts`.
